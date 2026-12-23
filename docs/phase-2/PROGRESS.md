@@ -53,3 +53,33 @@ No later milestone has been started or accepted.
 - The updated image and its documentation were prepared for repository synchronization.
 
 **Milestone 2.1 remains in progress and has not been formally accepted.**
+
+## 23 December 2026 — Environment baseline reconciliation
+
+### Host environment inventory
+
+- Operating system: Ubuntu 22.04.
+- Python: 3.10.12.
+- Project Python environment: `.tools-venv`, using Python 3.10.12.
+- Docker: 24.0.7.
+- Docker Compose: 2.21.0.
+- ESP-EMU: 1.6.0, installed at `/home/berrima/.local/bin/esp-emu`.
+- Host Mosquitto CLI client: not installed.
+- MQTT broker: Docker container `mosquitto`, using `eclipse-mosquitto:2`.
+- MQTT host binding: `127.0.0.1:1883`.
+
+### External GPIO observer dependency
+
+- The GPIO observer script currently exists at `/tmp/gpio_observer.py`.
+- Its ESP-EMU co-simulation helper dependency exists at `/tmp/esp-emulator-v1.6.0/tools/cosim_tcp/`.
+- The observer uses the ESP-EMU-provided `cosim_tcp` Python interface and connects to `127.0.0.1:5590`.
+- Neither the observer script nor its helper dependency is currently maintained inside the project repository.
+- This is an outstanding reproducibility and environment-maintenance gap. No files were moved or modified as part of this baseline reconciliation.
+
+### Outstanding baseline observations
+
+- The HTTP API setting was enabled through UART and the command endpoint was verified successfully.
+- Persistence of this specific HTTP API setting across an emulator restart has not yet been verified.
+- The GPIO observer and its helper dependency remain external to the repository.
+
+**Milestone 2.1 remains in progress and has not been formally accepted.**
