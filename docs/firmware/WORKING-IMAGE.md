@@ -35,7 +35,7 @@ This image is retained unchanged as the clean baseline.
 - Target: Original dual-core ESP32 (Xtensa LX6).
 - Emulator: ESP-EMU 1.6.0.
 - File size: 4,194,304 bytes.
-- SHA-256: `3e18a6ee50e827214f9dffda55efb21672f47def9fe498ad8bf1608c3daf40fe`
+- SHA-256: `41ae89532a4813d0a19da3cac7597d0819fdf9aa27d80df905dbb083a1ef35b5`
 
 The working image was created from a separate copy of the factory image. It was configured during the Phase 1 feasibility investigation and saved using ESP-EMU's `--save-state` option.
 
@@ -99,7 +99,7 @@ Expected SHA-256 values:
 | Image | Expected SHA-256 |
 |---|---|
 | Factory | `3a41b7aa509979882ffba406a9576b1cbe390a4ed3799609d3a086c0fb87749f` |
-| Working | `3e18a6ee50e827214f9dffda55efb21672f47def9fe498ad8bf1608c3daf40fe` |
+| Working | `41ae89532a4813d0a19da3cac7597d0819fdf9aa27d80df905dbb083a1ef35b5` |
 
 A hash mismatch means the image differs from the recorded version and must be investigated before it is used as the approved project image.
 
