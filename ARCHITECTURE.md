@@ -1,6 +1,6 @@
 # Approved Technical Architecture
 
-**Project:** Tasmota32 Firmware QA
+**Project:** Virtual Connected-Device Firmware QA
 **Architecture status:** Approved
 **Architecture approval date:** 22 December 2026
 
@@ -21,7 +21,7 @@ The system under test (SUT) is Tasmota32 configured as a simple ON/OFF smart swi
 - Independent observation of the emulated relay GPIO through ESP-EMU co-simulation.
 - A host-side Python environment for future QA automation.
 
-This is a firmware QA architecture, not a complete physical cooktop architecture. The word *cooktop* identifies the training scenario; the approved firmware behaviour is a simple switch.
+This architecture defines a virtual connected-device firmware QA environment. The approved device behaviour is limited to a generic ON/OFF switch. It does not include cooktop, heater, temperature-control, or thermal-model functionality.
 
 ## 2. Architectural principles
 

@@ -40,6 +40,7 @@ Physical hardware and custom firmware development are outside the project scope.
 | `docs/phase-2/PLAN.md` | Approved and frozen Phase 2 execution plan |
 | `docs/phase-2/PROGRESS.md` | Factual record of Phase 2 work completed and current stopping point |
 | `docs/phase-2/NETWORK-DIAG.md` | Consolidated network configuration, MQTT and HTTP diagnostic procedures and verified communication observations |
+| `tools/gpio-observer/README.md` | GPIO observer purpose, dependencies, execution procedure, expected output and limitations |
 | `docs/firmware/WORKING-IMAGE.md` | Firmware image roles, configuration and integrity records |
 | `TROUBLESHOOT.md` | Environment troubleshooting procedures and documented findings |
 
@@ -120,5 +121,6 @@ The following Phase 2 milestones have been formally accepted:
 - Milestone 2.1 — Environment Baseline.
 - Milestone 2.2 — Firmware and Emulator Startup.
 - Milestone 2.3 — Network and Communication Readiness.
+- Milestone 2.4 — GPIO Observation Readiness.
 
 Phase 2 execution follows the approved and frozen `docs/phase-2/PLAN.md`. Phase 3 remains gated until all Phase 2 exit criteria are met and the project owner formally accepts the phase.
