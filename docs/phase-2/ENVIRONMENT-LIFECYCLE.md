@@ -133,7 +133,7 @@ git show HEAD:firmware/baseline/tasmota32.factory.bin \
 
 Verify its hash against the factory baseline in Section 3.1.
 
-**Recovery verification limitation:** Extraction and hash verification from Git were tested. Restoration over the actual working-image path has not yet been verified as an end-to-end recovery operation. Do not treat the extraction test alone as proof that in-place restoration has been tested.
+**Recovery verification:** Git extraction and hash verification were tested for both firmware images. In addition, the configured working image was restored from the committed Git revision directly to its actual repository path. Its SHA256 was verified against the approved working-image hash after restoration. This verifies in-place working-image restoration from the current committed revision.
 
 ## 4. Normal environment startup
 
@@ -292,7 +292,7 @@ The following rules apply when recovering the environment:
 6. Do not use `--save-state` during ordinary startup or recovery verification.
 7. Record any intentional working-image configuration change and its new hash.
 
-The Git extraction procedure in Section 3.5 verifies that the repository contains recoverable image data. In-place restoration to the working-image path remains to be exercised and verified before this recovery procedure can be considered fully validated.
+The Git extraction procedure in Section 3.5 verifies that the repository contains recoverable image data. In-place restoration of the working image from the committed Git revision to its actual repository path was also exercised and verified by SHA256 during Milestone 2.5.
 
 ## 9. Configuration persistence limitation
 

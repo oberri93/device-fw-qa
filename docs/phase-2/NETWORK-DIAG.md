@@ -14,6 +14,7 @@ It complements the existing project documentation:
 - `ARCHITECTURE.md` — authoritative network topology, endpoints, communication paths, and architecture limitations.
 - `docs/phase-1/PROGRESS.md` — original feasibility and communication evidence.
 - `TROUBLESHOOT.md` — investigated HTTP API incident and resolution.
+- `docs/phase-2/ENVIRONMENT-LIFECYCLE.md` — approved environment startup, shutdown, UART access, GPIO observer connection, listener cleanup and firmware-image recovery procedures.
 
 This document does not change the approved architecture or introduce additional components.
 

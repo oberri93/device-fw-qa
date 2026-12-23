@@ -126,6 +126,45 @@ Expected SHA-256 values:
 
 A hash mismatch means the image differs from the recorded version and must be investigated before it is used as the approved project image.
 
+### 5.1 Filesystem protection
+
+The following permissions were applied and verified during Phase 2 Milestone 2.5:
+
+| Item | Permissions | Purpose |
+|---|---:|---|
+| Factory image | `444` | Read-only factory baseline |
+| Factory directory | `755` | Prevent ordinary group and other users from writing |
+| Working image | `664` | Owner and group can update the working image |
+| Configured-image directory | `775` | Owner and group can manage the working image |
+
+Verify permissions from the repository root:
+
+    ls -l firmware/baseline/tasmota32.factory.bin firmware/configured/tasmota32-working.bin
+    ls -ld firmware/baseline firmware/configured
+
+These permissions guard against ordinary accidental modification, not intentional changes by the owner or privileged processes.
+
+Git does not preserve the complete filesystem permission values. Verify them separately after checkout or recovery.
+
+### 5.2 Git-based recovery verification
+
+Both firmware images are tracked in Git.
+
+The following recovery checks were completed:
+
+- Extracted the factory image from the committed Git revision to a temporary file and verified its SHA-256.
+- Extracted the working image from the committed Git revision to a temporary file and verified its SHA-256.
+- Restored the working image from the committed Git revision directly to `firmware/configured/tasmota32-working.bin`.
+- Verified the restored image at its actual repository path against the approved working-image SHA-256.
+
+Verified working-image SHA-256 after restoration:
+
+`41ae89532a4813d0a19da3cac7597d0819fdf9aa27d80df905dbb083a1ef35b5`
+
+This verifies in-place working-image recovery from the committed revision. It does not establish persistence of every Tasmota runtime setting across emulator restarts.
+
+For the complete recovery procedure, refer to `docs/phase-2/ENVIRONMENT-LIFECYCLE.md`.
+
 ## 6. Comparison limitations
 
 The factory and working images have different file sizes:
