@@ -45,6 +45,27 @@ On clean emulator termination, ESP-EMU reported:
 
 The same working image was subsequently relaunched and its persisted configuration verified.
 
+## 2.3 Configuration changes from the factory baseline
+
+The factory image is retained as the clean, unconfigured baseline. The
+working image contains the following project-specific configuration:
+
+| Configuration | Factory baseline | Working image |
+|---|---|---|
+| Wi-Fi station | No project network configured | Configured station network |
+| Guest IP | No project network configuration | `10.0.2.2` |
+| Gateway | No project network configuration | `10.0.2.1` |
+| MQTT broker | No project broker configured | `10.0.2.1:1883` |
+| GPIO25 | No project relay assignment | Assigned to Relay1 |
+| TelePeriod | Factory default | `300` seconds |
+
+These are configuration changes, not firmware source-code modifications.
+The working image continues to use the official, unmodified Tasmota 16.1.0
+firmware.
+
+HTTP API troubleshooting configuration is not included in this comparison
+until its persistence across a clean restart has been verified.
+
 ## 3. Configuration represented in the working image
 
 The following configuration was verified after saving and relaunching the working image:
@@ -134,10 +155,3 @@ The two images have distinct roles and must remain separate.
 
 The Git history is the record of approved image revisions.
 
-## 9. Phase 1 status
-
-The images support the approved Phase 1 architecture and preserve the investigated Tasmota environment.
-
-Their presence in the repository does not mean Phase 1 is formally closed or that Phase 2 implementation has been authorized.
-
-Phase 1 architecture approval is complete. Formal Phase 1 closure remains pending repository organization and the planned project Q&A session. Phase 2 has not started.
