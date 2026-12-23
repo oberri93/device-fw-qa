@@ -37,6 +37,10 @@ Physical hardware and custom firmware development are outside the project scope.
 |---|---|
 | `ARCHITECTURE.md` | Approved technical architecture, design decisions and detailed limitations |
 | `docs/phase-1/PROGRESS.md` | Permanent historical record of the Phase 1 investigation, experiments, decisions and findings |
+| `docs/phase-2/PLAN.md` | Approved and frozen Phase 2 execution plan |
+| `docs/phase-2/PROGRESS.md` | Factual record of Phase 2 work completed and current stopping point |
+| `docs/firmware/WORKING-IMAGE.md` | Firmware image roles, configuration and integrity records |
+| `TROUBLESHOOT.md` | Environment troubleshooting procedures and documented findings |
 
 ## Git Workflow and Project Governance
 
@@ -106,6 +110,8 @@ The phase sequence and exit criteria must be respected. Work on a subsequent pha
 
 **Phase 1 deliverables: Formally accepted by the project owner on 23 December 2026.**
 
-Repository organization and the planned project Q&A session have been completed.
+Repository organization and the project Q&A session have been completed.
 
-Phase 2 has not started and requires explicit project-owner authorization after formal Phase 1 closure.
+**Phase 2: Authorized and in progress.**
+
+Phase 2 execution follows the approved and frozen `docs/phase-2/PLAN.md`. Phase 3 remains gated until Phase 2 exit criteria are met and the project owner formally accepts the phase.
