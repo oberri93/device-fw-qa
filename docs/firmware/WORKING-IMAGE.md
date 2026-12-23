@@ -1,0 +1,143 @@
+# Tasmota32 Firmware Images
+
+## 1. Purpose
+
+This document records the provenance, contents, integrity and intended use of the two Tasmota32 images maintained by this project.
+
+Both images are intentionally version-controlled:
+
+- The baseline image provides a clean firmware starting point.
+- The configured working image provides a reusable emulator state with the project environment configuration already saved.
+
+The working image is not a custom firmware build. It is the saved flash state of the official, unmodified Tasmota firmware running in ESP-EMU.
+
+## 2. Image inventory
+
+| Image | Repository path | Purpose |
+|---|---|---|
+| Factory image | `firmware/baseline/tasmota32.factory.bin` | Pristine baseline |
+| Working image | `firmware/configured/tasmota32-working.bin` | Persisted project configuration |
+
+### 2.1 Baseline image
+
+- Firmware: Official Tasmota 16.1.0.
+- Target: Original dual-core ESP32 (Xtensa LX6).
+- Source: Official Tasmota release distribution.
+- Download URL: https://ota.tasmota.com/tasmota32/release-16.1.0/tasmota32.factory.bin
+- File size: 3,160,224 bytes.
+- SHA-256: `3a41b7aa509979882ffba406a9576b1cbe390a4ed3799609d3a086c0fb87749f`
+
+This image is retained unchanged as the clean baseline.
+
+### 2.2 Configured working image
+
+- Firmware: Official Tasmota 16.1.0.
+- Target: Original dual-core ESP32 (Xtensa LX6).
+- Emulator: ESP-EMU 1.6.0.
+- File size: 4,194,304 bytes.
+- SHA-256: `f283c2fa988ba5d3cfb46e341df022185b120bd44fc65d5c8f0d4030ab6af044`
+
+The working image was created from a separate copy of the factory image. It was configured during the Phase 1 feasibility investigation and saved using ESP-EMU's `--save-state` option.
+
+On clean emulator termination, ESP-EMU reported:
+
+`Flash state saved to 'firmware/tasmota32-working.bin'`
+
+The same working image was subsequently relaunched and its persisted configuration verified.
+
+## 3. Configuration represented in the working image
+
+The following configuration was verified after saving and relaunching the working image:
+
+| Setting | Configured value |
+|---|---|
+| Tasmota version | 16.1.0 |
+| ESP32 target | Original ESP32 |
+| Wi-Fi | Configured station network |
+| Guest IP address | `10.0.2.2` |
+| Guest gateway | `10.0.2.1` |
+| MQTT broker address | `10.0.2.1` |
+| MQTT broker port | `1883` |
+| GPIO25 | Relay1 |
+| TelePeriod | `300` seconds |
+
+Wi-Fi credential values are intentionally excluded from this document.
+
+The MQTT broker is an external host-side Mosquitto service. The Python GPIO observer is also host-side infrastructure. Neither is installed inside the Tasmota image.
+
+The temporary TelePeriod value of 10 seconds used during MQTT recovery investigation was restored to 300 seconds before the working image was saved and reverified.
+
+## 4. Persistence and reuse
+
+ESP-EMU's `--save-state` option saves the emulated flash state when the emulator exits.
+
+To preserve the configured environment:
+
+1. Start ESP-EMU using the configured working image.
+2. Perform the required configuration or investigation.
+3. Terminate the emulator cleanly.
+4. Confirm the emulator reports that flash state was saved.
+5. Relaunch using the same working image.
+6. Verify the required settings after startup.
+
+The factory image must remain unchanged. Configuration changes intended to be retained must be made against the working image.
+
+A clean emulator shutdown is required for the documented save procedure. Do not assume that changes are persisted automatically after every command or test.
+
+## 5. Integrity verification
+
+Run the following from the repository root:
+
+```bash
+sha256sum \
+  firmware/baseline/tasmota32.factory.bin \
+  firmware/configured/tasmota32-working.bin
+```
+
+Expected SHA-256 values:
+
+| Image | Expected SHA-256 |
+|---|---|
+| Factory | `3a41b7aa509979882ffba406a9576b1cbe390a4ed3799609d3a086c0fb87749f` |
+| Working | `f283c2fa988ba5d3cfb46e341df022185b120bd44fc65d5c8f0d4030ab6af044` |
+
+A hash mismatch means the image differs from the recorded version and must be investigated before it is used as the approved project image.
+
+## 6. Comparison limitations
+
+The factory and working images have different file sizes:
+
+- Factory image: 3,160,224 bytes.
+- Working image: 4,194,304 bytes.
+
+The size difference does not represent the size of the configuration changes. The files represent different image/state representations, so a raw byte comparison or percentage difference must not be interpreted as a measure of how much firmware was modified.
+
+The working image is a saved emulator flash state, not evidence of a recompiled or source-modified Tasmota firmware build.
+
+## 7. Security and sharing considerations
+
+The working image contains persisted network configuration. Treat it as potentially containing Wi-Fi credentials or other environment-specific values.
+
+Excluding credentials from documentation does not remove them from a binary image. Before sharing the image with colleagues or pushing it to a remote repository, verify that its persisted contents do not expose credentials or other sensitive environment data.
+
+A private repository is not a substitute for secret management. If the image contains credentials that must not be shared, prepare and verify a sanitized reusable image before distributing it.
+
+## 8. Image revision policy
+
+The two images have distinct roles and must remain separate.
+
+- Do not overwrite the baseline image with a configured image.
+- Preserve the working image when its configuration is the approved reusable project state.
+- When intentionally changing the working image, verify its configuration, calculate its new SHA-256 hash, and update this document.
+- Record meaningful image revisions through the repository's normal reviewed Git workflow.
+- Do not silently replace an image while leaving its old hash documented.
+
+The Git history is the record of approved image revisions.
+
+## 9. Phase 1 status
+
+The images support the approved Phase 1 architecture and preserve the investigated Tasmota environment.
+
+Their presence in the repository does not mean Phase 1 is formally closed or that Phase 2 implementation has been authorized.
+
+Phase 1 architecture approval is complete. Formal Phase 1 closure remains pending repository organization and the planned project Q&A session. Phase 2 has not started.
