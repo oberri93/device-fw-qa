@@ -108,7 +108,7 @@ reviewing and explicitly approving the security implications.
 
 ### 7. Persistence Note
 
-The emulator is launched with `--save-state`, which saves emulated
+The emulator was launched with `--save-state`, which saves emulated
 flash/NVS state on emulator exit.
 
 The setting was observed active after the command and successful HTTP
@@ -123,3 +123,122 @@ and restart has not yet been separately reverified for this incident.
 - Verify corrections through the same interface that originally failed.
 - Preserve the factory firmware image and avoid unnecessary firmware changes.
 
+---
+
+## Incident: UART Console Connection Unavailable
+
+**Date:** 23 December 2026  
+**Component:** ESP-EMU UART0 TCP bridge  
+**Status:** Diagnostic procedure documented
+
+### 1. Symptoms
+
+The UART console cannot be accessed through the expected host endpoint:
+
+`127.0.0.1:5555`
+
+The normal console connection command is:
+
+`nc 127.0.0.1 5555`
+
+### 2. Diagnosis
+
+Check whether ESP-EMU is running and whether its startup output reports the UART TCP server listening on:
+
+`127.0.0.1:5555`
+
+Check whether the host listener exists:
+
+`ss -lntp | grep -E ':5555\b'`
+
+If no listener is present, verify that ESP-EMU was launched with:
+
+`--uart-tcp 127.0.0.1:5555`
+
+If the port is already occupied, identify the owning process before attempting another emulator startup.
+
+### 3. Recovery
+
+1. Confirm that the intended ESP-EMU instance is running.
+2. Confirm that its startup command includes the approved UART TCP option.
+3. If another process owns port 5555, identify and resolve that conflict before restarting the environment.
+4. Once the listener is available, reconnect:
+
+`nc 127.0.0.1 5555`
+
+### 4. Verification and Limitations
+
+Normal UART access was verified during Milestone 2.5. The connection displayed Tasmota console output, including a `CMD:` prompt.
+
+The diagnostic procedure above identifies the checks and recovery path for an unavailable UART connection. A separate induced UART failure was not performed, so no specific failure root cause is claimed.
+
+---
+
+## Incident: GPIO Observer Cannot Attach to ESP-EMU
+
+**Date:** 23 December 2026  
+**Component:** ESP-EMU co-simulation TCP listener and GPIO observer  
+**Status:** Known startup configuration issue; correction documented
+
+### 1. Symptoms
+
+The GPIO observer cannot establish its connection to the expected endpoint:
+
+`127.0.0.1:5590`
+
+The observer requires the ESP-EMU co-simulation TCP listener.
+
+### 2. Root Cause
+
+ESP-EMU was started without the co-simulation TCP startup option.
+
+The UART TCP bridge and co-simulation TCP listener are separate interfaces. Starting the UART bridge does not automatically enable the co-simulation listener.
+
+### 3. Correction
+
+Start ESP-EMU with the approved co-simulation option:
+
+`--cosim-tcp 127.0.0.1:5590`
+
+The complete approved normal startup command is documented in:
+
+`docs/phase-2/ENVIRONMENT-LIFECYCLE.md`
+
+Do not treat `--uart-tcp 127.0.0.1:5555` as a replacement for the co-simulation option.
+
+### 4. Verification
+
+When the co-simulation listener is enabled, ESP-EMU startup output reports the listener on:
+
+`127.0.0.1:5590`
+
+When the observer attaches, ESP-EMU reports a TCP client connection and observer registration.
+
+The verified Milestone 2.5 connection included:
+
+- TCP client connected.
+- Consumer registered as `gpio25-observer`.
+- Observer reported `GPIO25 initial level: LOW`.
+
+The observer reads the virtual GPIO pad state. It does not drive the pin or measure physical voltage.
+
+### 5. Recovery Checks
+
+If attachment still fails:
+
+1. Confirm that ESP-EMU is running.
+2. Confirm that its startup command includes `--cosim-tcp 127.0.0.1:5590`.
+3. Check whether the listener exists:
+
+`ss -lntp | grep -E ':5590\b'`
+
+4. Confirm that no previous emulator instance or unrelated process is occupying the endpoint.
+5. Restart the approved environment if necessary, then retry the observer.
+
+Refer to `docs/phase-2/ENVIRONMENT-LIFECYCLE.md` for the complete startup and shutdown sequence.
+
+### 6. Limitations
+
+The co-simulation listener and observer attachment were verified during Milestone 2.5.
+
+The missing startup option is the identified configuration issue. Other possible connection failures should be diagnosed from actual emulator and observer output rather than assumed to have the same cause.
