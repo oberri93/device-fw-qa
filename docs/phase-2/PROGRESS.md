@@ -3,7 +3,7 @@
 **Project:** Virtual Connected-Device Firmware QA  
 **Branch:** `phase-2`  
 **Last updated:** 23 December 2026  
-**Current status:** In progress — Milestones 2.1, 2.2 and 2.3 accepted
+**Current status:** In progress — Milestones 2.1, 2.2, 2.3 and 2.4 formally accepted; Milestone 2.5 not started
 
 ## Milestone 2.1 — Environment Baseline
 
@@ -116,10 +116,81 @@ Both interfaces report firmware-generated information. Their agreement provides 
 - MQTT QoS, TLS and production-grade authentication/security coverage are not established by the recorded evidence.
 - The host MQTT broker remains bound to loopback for this local test environment.
 
+## Milestone 2.4 — GPIO Observation Readiness
+
+**Status: Formally accepted — 23 December 2026**
+
+### Completed work
+
+- Confirmed the original temporary GPIO observer and ESP-EMU co-simulation client dependencies.
+- Created the maintained observer component under `tools/gpio-observer/`.
+- Added `gpio_observer.py` as the project-maintained observer implementation.
+- Included the ESP-EMU 1.6.0 `cosim_tcp` client modules locally:
+  - `cosim_tcp/__init__.py`
+  - `cosim_tcp/device.py`
+  - `cosim_tcp/wire.py`
+- Retained the upstream source copyright and licensing notices.
+- Included the ESP-EMU distribution's Apache License 2.0 text in `tools/gpio-observer/LICENSE`.
+- Confirmed the observer and its local co-simulation client imports successfully.
+- Confirmed that no additional third-party Python packages are required.
+- Documented the component structure, dependencies, startup procedure, expected output, shutdown procedure and observation limitations in `tools/gpio-observer/README.md`.
+- Documented the technology selection, Python implementation rationale, GPIO watch configuration and upstream source attribution in `tools/gpio-observer/IMPLEMENTATION.md`.
+- Confirmed that the observer uses the ESP-EMU co-simulation TCP endpoint at `127.0.0.1:5590`.
+- Confirmed that the ESP-EMU startup procedure must include `--cosim-tcp 127.0.0.1:5590`.
+- Confirmed that the observer requests GPIO25 watch access with a zero drive mask.
+
+### GPIO observation configuration
+
+- Monitored GPIO: GPIO25.
+- Drive mask: `0`.
+- Watch mask: `33554432` (`0x02000000`).
+- Edge mask: `0`.
+- Approved mapping: OFF = LOW; ON = HIGH.
+
+The observer receives the initial GPIO levels through the ESP-EMU registration acknowledgement and subsequent changes through co-simulation GPIO-level events.
+
+### Live observer validation
+
+The maintained observer was executed from the repository root:
+
+`python3 tools/gpio-observer/gpio_observer.py`
+
+The live validation produced the following observations:
+
+- Successfully connected to ESP-EMU at `127.0.0.1:5590`.
+- Received the initial GPIO25 level as `LOW`.
+- Following an HTTP Power ON command, reported `GPIO25 changed: HIGH`.
+- Following an HTTP Power OFF command, reported `GPIO25 changed: LOW`.
+- After `Ctrl+C`, ESP-EMU reported that the co-simulation TCP consumer disconnected and was detached.
+
+The observed transitions agree with the approved GPIO25 mapping.
+
+### Observation limitations
+
+- The observer monitors the virtual GPIO pad level exposed by ESP-EMU.
+- It does not measure physical voltage or validate physical relay contacts.
+- It does not validate an appliance load or actual heating behavior.
+- GPIO observation is separate from MQTT-reported state but remains within the same emulated firmware environment.
+- The observation is not an independent physical measurement.
+
+### Milestone 2.4 deliverables
+
+The following seven files are present in the project:
+
+- `tools/gpio-observer/gpio_observer.py`
+- `tools/gpio-observer/cosim_tcp/__init__.py`
+- `tools/gpio-observer/cosim_tcp/device.py`
+- `tools/gpio-observer/cosim_tcp/wire.py`
+- `tools/gpio-observer/LICENSE`
+- `tools/gpio-observer/README.md`
+- `tools/gpio-observer/IMPLEMENTATION.md`
+
+Existing GPIO feasibility evidence from Phase 1 remains available in `docs/phase-1/PROGRESS.md`. The Milestone 2.4 live validation confirms that the maintained project component can reproduce the GPIO observation behavior.
+
 ## Current stopping point
 
-**Milestones 2.1, 2.2 and 2.3 have been formally accepted by the project owner.**
+**Milestones 2.1, 2.2, 2.3 and 2.4 have been formally accepted by the project owner.**
 
-The latest completed and accepted milestone is **Milestone 2.3 — Network and Communication Readiness**.
+**Milestone 2.4 — GPIO Observation Readiness has completed its documented technical work and validation and has been formally accepted by the project owner.**
 
-No work for Milestone 2.4 has started. Phase 3 has not started.
+Milestone 2.5 — Environment Control and Diagnostics is next. Its execution has not started. Phase 3 has not started.
