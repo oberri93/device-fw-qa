@@ -92,6 +92,8 @@ The temporary TelePeriod value of 10 seconds used during MQTT recovery investiga
 
 ESP-EMU's `--save-state` option saves the emulated flash state when the emulator exits.
 
+For normal QA runs, start ESP-EMU without `--save-state`. Runtime changes must not be intentionally persisted to the working image. Use `--save-state` only for an explicitly intended configuration update, followed by configuration verification, SHA-256 recalculation and documentation update.
+
 To preserve the configured environment:
 
 1. Start ESP-EMU using the configured working image.
