@@ -1,24 +1,26 @@
 # Phase 2 — Environment Implementation and Readiness
 
-**Project:** Virtual Connected-Device Firmware QA
-**Phase:** 2
-**Status:** Awaiting plan review and approval
-**Previous phase:** Phase 1 — Feasibility Investigation and Architecture Approval
+**Project:** Virtual Connected-Device Firmware QA  
+**Phase:** 2  
+**Status:** Approved and frozen  
+**Previous phase:** Phase 1 — Feasibility Investigation and Architecture Approval  
 **Phase 1 status:** Completed and formally accepted on 23 December 2026
 
 ---
 
 ## 1. Objective
 
-The objective of Phase 2 is to implement, configure, and verify a reproducible virtual firmware test environment based strictly on the architecture approved during Phase 1.
+The objective of Phase 2 is to make the Phase 1-approved virtual firmware environment reproducible, maintainable, diagnosable, and ready for subsequent QA strategy and test design.
 
-This phase focuses on environment implementation and readiness. It does not include the development of a complete QA strategy or detailed test design; those activities belong to Phase 3.
+Phase 1 already demonstrated the feasibility and core operation of the selected firmware, emulator, networking, MQTT communication, HTTP access, GPIO observation, and persistence mechanisms.
 
-The environment must support controlled ON/OFF firmware operation and independent observation of the virtual GPIO output, alongside the required communication and diagnostic interfaces.
+Phase 2 must therefore **carry forward and consolidate existing Phase 1 evidence rather than repeat completed feasibility investigations**.
+
+Phase 2 focuses on environment implementation, lifecycle procedures, reproducibility, and integrated readiness. QA strategy and detailed test design remain reserved for Phase 3.
 
 ## 2. Approved Architecture and Frozen Scope
 
-The following architecture and components are the approved baseline for Phase 2.
+The approved architecture remains unchanged.
 
 | Component | Approved configuration |
 |---|---|
@@ -27,8 +29,7 @@ The following architecture and components are the approved baseline for Phase 2.
 | Target architecture | ESP32 Xtensa LX6 |
 | Device configuration | Generic ON/OFF smart switch |
 | MQTT broker | Eclipse Mosquitto |
-| MQTT communication | Host-to-emulated-device communication |
-| HTTP access | Host port forwarding to the emulated device |
+| HTTP access | Host port forwarding to emulated device |
 | UART | UART0 console over TCP bridge |
 | GPIO observation | ESP-EMU co-simulation interface |
 | GPIO observer | Python observer |
@@ -37,8 +38,6 @@ The following architecture and components are the approved baseline for Phase 2.
 | Logical ON output | GPIO25 HIGH |
 
 ### 2.1 Network baseline
-
-The approved network configuration is:
 
 | Item | Address / port |
 |---|---|
@@ -53,8 +52,6 @@ The approved network configuration is:
 
 ### 2.2 MQTT topics
 
-The following Tasmota topic patterns are part of the approved communication baseline:
-
 | Purpose | Topic |
 |---|---|
 | POWER command | `cmnd/tasmota_000010/POWER` |
@@ -64,242 +61,310 @@ The following Tasmota topic patterns are part of the approved communication base
 
 ### 2.3 Explicit scope exclusions
 
-The following are outside the approved Phase 2 scope:
+The following remain outside the approved scope:
 
 - Thermal models or temperature simulation.
 - Virtual temperature sensors.
 - Heater or cooking-process simulation.
 - Physical relays, heaters, or appliance loads.
 - Physical voltage or relay-contact validation.
-- Additional firmware or firmware source modifications.
+- Firmware source modifications or custom firmware builds.
 - Additional emulators or simulators.
 - BLE testing.
 - Physical hardware testing.
+- Home Assistant integration.
 - New components or architecture changes without explicit project-owner approval.
 
 The target remains a generic ON/OFF smart switch. It must not be described as a complete cooktop or cooking appliance.
 
-## 3. Phase 2 Milestones
+## 3. Phase 1 Evidence Carried Forward
 
-Phase 2 consists of six sequential milestones. Each milestone must be completed and its exit criteria verified before proceeding to the next milestone.
+The following activities were already demonstrated during Phase 1 and must not be repeated as fresh feasibility investigations.
+
+| Area | Existing evidence | Phase 2 treatment |
+|---|---|---|
+| Firmware | Tasmota32 16.1.0 image inspected and booted | Carry forward boot evidence |
+| Emulator | ESP-EMU 1.6.0 successfully executed firmware | Carry forward compatibility evidence |
+| HTTP | Host forwarding and HTTP status retrieval demonstrated | Carry forward communication evidence |
+| Networking | Guest addressing, gateway and host/guest paths investigated | Preserve approved configuration |
+| MQTT | Broker connectivity, ON/OFF commands, results and state demonstrated | Carry forward communication evidence |
+| MQTT recovery | Broker interruption, LWT and telemetry recovery observed | Preserve findings and diagnostics |
+| GPIO | GPIO25 Relay1 mapping and LOW/HIGH transitions observed | Carry forward observation evidence |
+| Python observer | Co-simulation observer connected and monitored GPIO25 | Consolidate into a maintained project component |
+| Persistence | Working image saved and relaunched with persisted configuration | Consolidate image lifecycle procedure |
+
+Existing evidence is not automatically equivalent to formal milestone acceptance. Each milestone must still satisfy its remaining deliverables and exit criteria.
+
+The following distinctions must be preserved:
+
+- MQTT results and reported state are firmware-level evidence.
+- GPIO observation is independent evidence of the emulated GPIO pad level.
+- The GPIO observer does not measure physical voltage or relay contacts.
+- The complete automated pytest end-to-end framework is not a Phase 2 requirement; its implementation belongs to Phase 4.
+
+## 4. Phase 2 Milestones
+
+The six milestones remain sequential. Existing Phase 1 evidence may be credited when evaluating a milestone, avoiding unnecessary repetition.
 
 ### Milestone 2.1 — Environment Baseline
 
-**Objective:** Inspect the existing project and environment to establish the actual implementation baseline before making changes.
+**Objective:** Reconcile the existing implementation and repository against the approved architecture, identify genuine gaps, and establish a reliable baseline record.
 
-**Activities:**
-- Inspect the repository structure and current Git state.
-- Review existing project documentation and Phase 1 architecture decisions.
-- Inspect the installed ESP-EMU version and available configuration.
-- Verify the Tasmota firmware image and its handling.
-- Inspect the Python environment and observer dependencies.
-- Inspect the Mosquitto container and host networking configuration.
-- Review existing UART, HTTP forwarding, MQTT, and co-simulation configurations.
-- Identify missing components, configuration gaps, and environment inconsistencies.
-- Record the verified baseline and implementation gaps.
+**Already accomplished:**
+
+- Repository structure and Git working-tree state inspected.
+- Project documentation and approved architecture identified.
+- Python, Docker, Docker Compose, ESP-EMU and project Python environment inventoried.
+- ESP-EMU 1.6.0 capabilities and relevant launch options inspected.
+- Mosquitto container and existing network binding inspected.
+- Factory and working firmware images confirmed to exist in the repository.
+
+**Remaining activities:**
+
+- Compare local firmware image SHA256 hashes with the values recorded in `docs/firmware/WORKING-IMAGE.md`.
+- Confirm factory and working image roles and handling procedures.
+- Reconcile the existing environment inventory with the approved architecture.
+- Record only outstanding inconsistencies or missing components.
 
 **Deliverables:**
-- Environment inventory.
-- Verified component versions.
-- Baseline configuration record.
-- Identified gaps and proposed corrective actions.
+
+- Reconciled environment inventory.
+- Firmware image integrity verification record.
+- Baseline configuration and outstanding-gap record.
 
 **Exit criteria:**
-- All approved architecture components have been identified.
-- Installed versions and relevant configurations have been verified.
-- Firmware image handling is understood.
-- Dependencies and missing configuration are documented.
+
+- Approved architecture components are accounted for.
+- Relevant installed versions and configurations are recorded.
+- Factory and working images are distinguished and their integrity is checked.
+- Genuine remaining gaps are documented.
 - No unexplained architecture changes are required.
+
+**Execution principle:** Do not repeat tool installation, emulator capability investigation, network discovery, or other baseline checks already completed and documented.
 
 ### Milestone 2.2 — Firmware and Emulator Startup
 
-**Objective:** Establish a reliable and repeatable firmware startup and shutdown procedure.
+**Objective:** Consolidate the already-demonstrated firmware boot and emulator operation into a reproducible startup and shutdown procedure.
 
-**Activities:**
-- Configure ESP-EMU startup using the approved Tasmota firmware image.
-- Verify the required emulator launch options.
-- Enable the UART TCP bridge using the approved endpoint.
-- Enable the co-simulation TCP interface using the approved endpoint.
-- Verify firmware boot through the UART console.
-- Establish a controlled emulator shutdown procedure.
-- Verify the handling of the working firmware image.
-- Keep the factory firmware image separate from the working image.
+**Already accomplished:**
+
+- Tasmota firmware booted successfully in ESP-EMU.
+- UART0 TCP bridge investigated and used.
+- Co-simulation TCP interface investigated and used.
+- Working-image persistence behaviour demonstrated.
+
+**Remaining activities:**
+
+- Consolidate the authoritative ESP-EMU launch command.
+- Ensure the required UART and co-simulation options are both included where required.
+- Document the firmware boot verification procedure.
+- Document controlled emulator shutdown.
+- Document factory and working image separation and handling.
 
 **Deliverables:**
-- Documented emulator startup procedure.
-- Documented shutdown procedure.
-- Firmware boot evidence.
-- Verified UART and co-simulation interface availability.
+
+- Reproducible emulator startup procedure.
+- Shutdown procedure.
+- Firmware boot and interface evidence references.
+- Firmware image handling instructions.
 
 **Exit criteria:**
-- Tasmota boots successfully in ESP-EMU.
-- UART console access is available.
-- The co-simulation interface is available.
-- Startup and shutdown procedures are repeatable.
-- Firmware image handling is documented and understood.
+
+- The documented launch procedure uses the approved working image and configuration.
+- UART0 and co-simulation interfaces are correctly configured.
+- Firmware boot can be verified using the documented procedure.
+- Startup and shutdown procedures are reproducible.
+- Factory and working image handling is documented.
 
 ### Milestone 2.3 — Network and Communication Readiness
 
-**Objective:** Verify the communication paths between the emulated firmware and host services.
+**Objective:** Consolidate the already-demonstrated HTTP and MQTT communication configuration and make it usable through the documented environment procedure.
 
-**Activities:**
-- Verify the virtual network configuration.
-- Verify guest-to-host MQTT connectivity.
-- Verify Mosquitto availability and listener configuration.
-- Verify Tasmota MQTT connection and availability.
-- Publish ON/OFF commands through MQTT.
-- Observe firmware command results and reported power state.
-- Verify HTTP status access through the configured host forwarding.
-- Document the communication paths and relevant diagnostic commands.
+**Already accomplished:**
+
+- Guest-to-host MQTT connectivity demonstrated.
+- Tasmota MQTT connection and ON/OFF command handling demonstrated.
+- MQTT result and reported state observed.
+- HTTP status retrieval through host forwarding demonstrated.
+- Broker interruption and recovery behaviour investigated.
+
+**Remaining activities:**
+
+- Record the authoritative network and communication configuration.
+- Consolidate the relevant diagnostic commands and expected observations.
+- Ensure the startup procedure uses the approved network configuration.
+- Reference the existing Phase 1 evidence rather than repeating the original investigations.
 
 **Deliverables:**
-- Verified MQTT communication.
-- Verified HTTP status access.
-- Communication evidence and diagnostic notes.
-- Documented network configuration.
+
+- Consolidated network configuration record.
+- MQTT and HTTP diagnostic procedure.
+- References to existing communication evidence.
 
 **Exit criteria:**
-- Tasmota connects successfully to Mosquitto.
-- MQTT commands reach the firmware.
-- Firmware command results and reported states are observable.
-- HTTP status information is accessible from the host.
-- The network and communication paths are understood.
 
-**Important validation limitation:** MQTT command responses and reported states provide firmware-level evidence. They do not independently prove that GPIO25 changed. GPIO observation is verified separately in Milestone 2.4.
+- Approved network configuration is documented.
+- MQTT broker endpoint and guest connectivity configuration are documented.
+- MQTT command, result and state evidence is available.
+- HTTP status access procedure is documented.
+- Relevant communication diagnostics are reproducible.
+
+**Important validation limitation:** MQTT responses and reported states do not independently prove GPIO output changes. That observation is addressed separately in Milestone 2.4.
 
 ### Milestone 2.4 — GPIO Observation Readiness
 
-**Objective:** Establish independent observation of the virtual GPIO25 output using the approved ESP-EMU co-simulation interface and Python observer.
+**Objective:** Turn the already-demonstrated GPIO observation mechanism into a reproducible and maintainable project component.
 
-**Activities:**
-- Verify that ESP-EMU exposes the co-simulation TCP listener.
-- Verify Python observer connectivity to `127.0.0.1:5590`.
-- Verify the observer can request GPIO25 watch access.
-- Capture the initial GPIO25 level.
-- Issue ON and OFF commands through the approved MQTT path.
-- Observe GPIO25 transitions independently.
-- Correlate observed GPIO levels with the logical device state.
-- Record the observation results and any limitations.
+**Already accomplished:**
+
+- ESP-EMU co-simulation interface successfully used.
+- Python observer connected to the co-simulation TCP endpoint.
+- GPIO25 watch access demonstrated.
+- Initial GPIO state and ON/OFF transitions observed.
+- LOW/OFF and HIGH/ON mapping demonstrated.
+
+**Remaining activities:**
+
+- Confirm the current location and availability of the Python observer.
+- Move it into the appropriate project location if it is still only a temporary `/tmp` script.
+- Document required Python dependencies.
+- Document observer startup and shutdown.
+- Document expected output and known limitations.
+- Ensure the emulator startup procedure includes the required co-simulation listener.
 
 **Deliverables:**
-- Verified Python observer.
-- GPIO25 observation evidence.
-- ON/OFF transition evidence.
-- Documented GPIO observation procedure.
+
+- Maintained Python observer component.
+- Observer dependency information.
+- GPIO observation procedure.
+- Existing GPIO evidence references.
 
 **Exit criteria:**
-- The Python observer connects successfully to the co-simulation interface.
-- GPIO25 can be monitored.
-- The initial GPIO level is observable.
-- ON and OFF transitions are independently observed.
-- Observed levels agree with the approved logical mapping:
-  - OFF = LOW
-  - ON = HIGH
 
-**Important validation limitation:** The observer reports the virtual GPIO pad state. It does not measure physical voltage or relay contacts.
+- Observer is available in the project.
+- Dependencies and execution instructions are documented.
+- Observer connects to the approved co-simulation endpoint.
+- GPIO25 can be monitored independently.
+- ON/OFF observations agree with the approved mapping.
+- Observation limitations are documented.
+
+**Important validation limitation:** The observer reports virtual GPIO pad state, not physical voltage or relay contacts.
 
 ### Milestone 2.5 — Environment Control and Diagnostics
 
-**Objective:** Establish reliable environment control, recovery, and diagnostic procedures.
+**Objective:** Consolidate environment lifecycle, image management, recovery and troubleshooting procedures.
 
-**Activities:**
-- Document the complete environment startup sequence.
-- Document the complete environment shutdown sequence.
-- Verify the working firmware image and factory image remain separate.
-- Verify the approved firmware state persistence mechanism.
-- Establish a repeatable working-image reset or recovery procedure.
-- Document the relevant emulator, MQTT, UART, and Python observer diagnostics.
-- Document known startup and connectivity failure symptoms.
-- Verify the documented recovery procedures where applicable.
+**Already accomplished:**
+
+- Emulator timeout and shutdown behaviour investigated.
+- `--save-state` persistence behaviour demonstrated.
+- Factory and working image roles established.
+- Important UART and co-simulation connectivity failure behaviour investigated.
+- The missing `--cosim-tcp` launch option was identified as the cause of a previous observer connection failure.
+
+**Remaining activities:**
+
+- Document the complete startup sequence.
+- Document the complete shutdown sequence.
+- Document working-image persistence and reset/recovery procedures.
+- Ensure the factory baseline is protected from unintended modification.
+- Consolidate Mosquitto, emulator, UART and observer diagnostics.
+- Document known failure symptoms and recovery steps.
+- Include the previously diagnosed co-simulation launch issue in troubleshooting documentation.
 
 **Deliverables:**
+
 - Environment lifecycle procedure.
-- Firmware image management procedure.
-- Recovery and reset procedure.
-- Troubleshooting and diagnostics documentation.
+- Firmware image management and recovery procedure.
+- Troubleshooting documentation.
+- Consolidated diagnostic commands and expected observations.
 
 **Exit criteria:**
-- Startup and shutdown procedures are documented and verified.
-- The working image can be recovered or reset using the documented procedure.
-- The factory image is protected from unintended modification.
-- Relevant diagnostic procedures are documented.
-- Common environment failures have documented recovery steps.
+
+- Startup and shutdown procedures are documented.
+- Working-image recovery or reset procedure is documented and verified.
+- Factory image is protected from unintended modification.
+- Relevant diagnostic procedures are available.
+- Known environment failures have documented recovery steps.
 
 ### Milestone 2.6 — Integrated Environment Readiness Verification
 
-**Objective:** Verify that all approved environment components work together as a reproducible virtual firmware QA environment.
+**Objective:** Perform one controlled integrated verification to establish that the consolidated environment is ready for Phase 3.
+
+This milestone verifies environment readiness. It does not implement the full automated QA framework.
 
 **Activities:**
-- Start the complete environment using the documented procedure.
-- Verify successful firmware boot.
-- Verify UART console access.
-- Verify MQTT connectivity and command handling.
+
+- Start the environment using the documented procedure.
+- Verify firmware boot and UART availability.
 - Verify HTTP status access.
-- Verify co-simulation interface availability.
+- Verify MQTT connectivity and ON/OFF command handling.
 - Verify Python observer connectivity.
-- Execute ON/OFF commands through MQTT.
-- Correlate firmware-reported MQTT state with independently observed GPIO25 levels.
-- Repeat the environment startup and verification sequence.
-- Collect and organize the final readiness evidence.
-- Record known limitations and unresolved issues.
-- Prepare the Phase 2 readiness assessment.
+- Correlate MQTT-reported state with independently observed GPIO25 levels.
+- Stop and restart the environment using the documented procedure.
+- Collect the final readiness evidence.
+- Record limitations and unresolved issues.
 
 **Deliverables:**
-- Integrated environment verification evidence.
-- Verified environment lifecycle procedure.
-- Consolidated readiness assessment.
-- List of known limitations and outstanding issues.
+
+- Integrated environment readiness evidence.
+- Final lifecycle verification record.
+- Consolidated limitations and outstanding issues.
+- Phase 2 readiness assessment.
 
 **Exit criteria:**
-- All approved environment interfaces are operational.
-- Firmware boot is repeatable.
-- MQTT communication is verified.
-- HTTP status access is verified.
-- UART access is verified.
-- Co-simulation and Python GPIO observation are verified.
-- ON/OFF operation is observed through both MQTT and GPIO evidence.
-- The complete environment can be started and verified repeatedly.
-- Limitations and outstanding issues are documented.
-- The project owner reviews and accepts the Phase 2 results.
 
-## 4. Phase 2 Completion Criteria
+- Firmware starts successfully using the documented procedure.
+- Approved communication interfaces are available.
+- HTTP status access is operational.
+- MQTT ON/OFF communication is operational.
+- Python GPIO observation is operational.
+- MQTT-reported state and independent GPIO observations agree.
+- The environment can be stopped and restarted using the documented procedures.
+- Evidence, limitations and unresolved issues are recorded.
+- The project owner reviews and explicitly accepts Phase 2 completion.
 
-Phase 2 is considered complete only when:
+## 5. Phase 2 Completion Criteria
 
-1. All six milestones have been completed.
-2. Every milestone's exit criteria have been verified.
-3. Required implementation and verification evidence has been recorded.
-4. Environment setup, operation, shutdown, and recovery procedures are documented.
-5. Known limitations and unresolved issues are clearly documented.
-6. The project owner has reviewed and explicitly accepted the Phase 2 deliverables.
+Phase 2 is complete only when:
 
-Completion must not be declared solely because the firmware boots or MQTT communication works.
+1. All six milestones have satisfied their remaining activities and exit criteria.
+2. Existing Phase 1 evidence has been correctly carried forward.
+3. Required procedures and project components are available and reproducible.
+4. Integrated environment readiness has been verified.
+5. Known limitations and unresolved issues are documented.
+6. The project owner has reviewed and explicitly accepted Phase 2 completion.
 
-## 5. Phase 3 Entry Gate
+Previously demonstrated Phase 1 behaviour must not be repeated solely to recreate evidence already available and accepted.
+
+## 6. Phase 3 Entry Gate
 
 Phase 3 — QA Strategy and Test Design — must not begin until:
 
 - All Phase 2 milestones have passed.
 - Phase 2 evidence and documentation have been reviewed.
-- Phase 2 exit criteria have been satisfied.
+- Phase 2 completion criteria have been satisfied.
 - The project owner has explicitly accepted Phase 2 completion.
 
-Phase 3 will address QA strategy, test objectives, test conditions, test cases, coverage, and test design. These activities are intentionally excluded from the current Phase 2 implementation work.
+Phase 3 will address QA strategy, test objectives, test conditions, test cases, coverage and test design.
 
-## 6. Project Governance
+The full automated pytest end-to-end implementation remains reserved for Phase 4.
+
+## 7. Project Governance
 
 - Milestones must be executed sequentially.
-- Evidence must be recorded as work progresses.
+- Phase 1 evidence must be reused where it satisfies Phase 2 requirements.
+- Evidence must be recorded as remaining work progresses.
 - Scope changes require explicit project-owner approval.
-- The approved Phase 1 architecture remains the technical baseline.
-- No additional simulator, firmware, hardware, or feature may be introduced without approval.
-- Changes must follow the repository's branch and pull-request review workflow.
+- The approved Phase 1 architecture remains frozen.
+- No additional simulator, firmware, hardware or feature may be introduced without approval.
+- Changes must follow the repository branch and pull-request review workflow.
 - Changes must be reviewed before merging into `master`.
 - An annotated Git tag must be created only after formal Phase 2 acceptance and integration.
 
 **Proposed Phase 2 completion tag:** `phase-2-environment-ready`
 
-## 7. Current Phase 2 Status
+## 8. Current Phase 2 Status
 
 | Item | Status |
 |---|---|
@@ -309,22 +374,24 @@ Phase 3 will address QA strategy, test objectives, test conditions, test cases, 
 | Phase 1 completion tag | `phase-1-complete` |
 | Phase 2 authorization | Granted on 23 December 2026 |
 | Phase 2 technical scope | Frozen |
-| Phase 2 plan | Awaiting review and approval |
-| Milestone 2.1 — Environment Baseline | Not started |
-| Milestone 2.2 — Firmware and Emulator Startup | Not started |
-| Milestone 2.3 — Network and Communication Readiness | Not started |
-| Milestone 2.4 — GPIO Observation Readiness | Not started |
-| Milestone 2.5 — Environment Control and Diagnostics | Not started |
-| Milestone 2.6 — Integrated Environment Readiness Verification | Not started |
+| Phase 2 plan | Approved and frozen |
+| Milestone 2.1 — Environment Baseline | In progress; inventory performed, image integrity reconciliation remains |
+| Milestone 2.2 — Firmware and Emulator Startup | Core behaviour demonstrated in Phase 1; procedure consolidation remains |
+| Milestone 2.3 — Network and Communication Readiness | Core behaviour demonstrated in Phase 1; configuration consolidation remains |
+| Milestone 2.4 — GPIO Observation Readiness | Observation demonstrated in Phase 1; maintained project component and procedure remain |
+| Milestone 2.5 — Environment Control and Diagnostics | Partially completed in Phase 1; documentation consolidation and verification remain |
+| Milestone 2.6 — Integrated Environment Readiness Verification | Pending |
 | Phase 3 | Not authorized to start |
 
-## 8. Document Control
+**Status interpretation:** These entries reflect known evidence and outstanding work. They do not constitute formal acceptance of any Phase 2 milestone. Milestone completion must be explicitly assessed against its exit criteria.
 
-This document defines the planned execution of Phase 2 for the Virtual Connected-Device Firmware QA project.
+## 9. Document Control
 
-Once reviewed and explicitly approved by the project owner, it becomes the controlled Phase 2 execution plan.
+This document defines the controlled execution plan for Phase 2 of the Virtual Connected-Device Firmware QA project.
 
-Any subsequent modification to the approved plan must be reviewed and explicitly authorized by the project owner.
+The Phase 2 architecture, scope and milestone order remain frozen following project-owner approval.
+
+Any subsequent modification to this approved plan requires review and explicit project-owner authorization.
 
 ---
 
