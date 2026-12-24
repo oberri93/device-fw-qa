@@ -42,7 +42,7 @@ Persistence of the `HTTP_API` setting across a clean emulator restart has not be
 
 Milestone 2.5 has been formally accepted. Its lifecycle and troubleshooting documentation, together with related project documentation updates, have been published on the `phase-2` branch.
 
-This progress record is being corrected. Milestone 2.6 has not started.
+This progress record reflects the current accepted milestone status. Milestone 2.6 has not started.
 
 ## Related documentation
 
