@@ -640,7 +640,7 @@ The investigation findings were consolidated into the following architecture.
 | Device configuration | Generic ON/OFF smart switch | Simple controllable device behaviour |
 | Virtual output | Relay1 mapped to GPIO25 | Observable output state |
 | MQTT broker | Mosquitto in Docker | Device messaging |
-| HTTP interface | Tasmota HTTP command/status API | Control and diagnostics |
+| HTTP interface | Tasmota HTTP command/status API | HTTP status/diagnostics; mutating control not verified |
 | UART interface | ESP-EMU UART TCP bridge | Firmware console |
 | GPIO observation | ESP-EMU co-simulation TCP interface | Independent virtual GPIO observation |
 | Host automation language | Python | Future QA tooling and test automation |
@@ -769,7 +769,7 @@ The approved direction was:
 - Generic ON/OFF smart-switch configuration.
 - Relay1 mapped to GPIO25.
 - Mosquitto as the MQTT broker.
-- Tasmota HTTP interface for diagnostics and control.
+- Tasmota HTTP interface for status diagnostics; mutating HTTP control was not established.
 - UART TCP bridge for firmware console access.
 - Co-simulation TCP interface for independent virtual GPIO observation.
 
