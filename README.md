@@ -40,6 +40,7 @@ Physical hardware and custom firmware development are outside the project scope.
 | `docs/phase-2/PLAN.md` | Approved and frozen Phase 2 execution plan |
 | `docs/phase-2/PROGRESS.md` | Factual record of Phase 2 work completed and current stopping point |
 | `docs/phase-2/ENVIRONMENT-LIFECYCLE.md` | Environment startup, shutdown, firmware-image recovery and lifecycle procedures |
+| `docs/phase-2/INTEGRATED-READINESS.md` | Integrated Phase 2 readiness evidence, exit-criteria assessment and limitations |
 | `docs/phase-2/NETWORK-DIAG.md` | Consolidated network configuration, MQTT and HTTP diagnostic procedures and verified communication observations |
 | `tools/gpio-observer/README.md` | GPIO observer purpose, dependencies, execution procedure, expected output and limitations |
 | `docs/firmware/WORKING-IMAGE.md` | Firmware image roles, configuration and integrity records |
@@ -115,16 +116,14 @@ The phase sequence and exit criteria must be respected. Work on a subsequent pha
 
 Repository organization and the project Q&A session have been completed.
 
-**Phase 2: Authorized and in progress.**
+**Phase 2: Complete and formally accepted on 24 December 2026.**
 
-The following Phase 2 milestones have been formally accepted:
+All six Phase 2 milestones have been completed and formally accepted.
 
-- Milestone 2.1 — Environment Baseline.
-- Milestone 2.2 — Firmware and Emulator Startup.
-- Milestone 2.3 — Network and Communication Readiness.
-- Milestone 2.4 — GPIO Observation Readiness.
-- Milestone 2.5 — Environment Control and Diagnostics.
+The integrated environment readiness verification and final Phase 2
+completion assessment are recorded in `docs/phase-2/INTEGRATED-READINESS.md`
+and `docs/phase-2/PROGRESS.md`.
 
-Milestone 2.6 — Integrated Environment Readiness Verification is the next milestone and has not started.
-
-Phase 2 execution follows the approved and frozen `docs/phase-2/PLAN.md`. Phase 3 remains gated until all Phase 2 exit criteria are met and the project owner formally accepts the phase.
+Phase 2 was completed in accordance with the approved and frozen
+`docs/phase-2/PLAN.md`. The Phase 2 branch is ready for final review
+and the planned pull-request and merge process.

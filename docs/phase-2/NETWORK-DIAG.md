@@ -290,3 +290,39 @@ The HTTP/MQTT `Status 0` correlation in Section 6 was verified during Milestone 
 - MQTT QoS, TLS, and production-grade authentication/security coverage are not established by the recorded evidence.
 - The host broker is intentionally bound to loopback for this local test environment.
 - This document does not establish a complete automated end-to-end QA sequence.
+
+
+## 10. Integrated Milestone 2.6 verification
+
+During the integrated environment verification on 24 December 2026:
+
+- The Mosquitto container was running.
+- The host MQTT listener was observed on `127.0.0.1:1883`.
+- Tasmota status output reported `MqttCount: 1`.
+- HTTP Status 0 returned HTTP `200 OK` and complete JSON before
+  and after the controlled emulator restart.
+- The MQTT ON command produced `RESULT {"POWER":"ON"}` and
+  reported `POWER ON`.
+- The GPIO observer independently reported GPIO25 HIGH.
+- The MQTT OFF state was reported as `OFF`, and the observer
+  reported GPIO25 LOW.
+
+The observer initially reported GPIO25 LOW, agreeing with the
+initial OFF state. The tested correlation was therefore:
+
+| MQTT-reported state | Independent GPIO25 observation |
+|---|---|
+| OFF | LOW |
+| ON | HIGH |
+| OFF | LOW |
+
+This was an integrated cross-interface and GPIO observation in one
+controlled run. GPIO25 represents the virtual GPIO pad state, not
+physical voltage or relay contacts.
+
+After controlled shutdown, the UART and co-simulation listeners were
+confirmed released. The environment was restarted using the documented
+procedure, and HTTP Status 0 was reported working after restart.
+
+The complete integrated evidence and limitations are recorded in
+`docs/phase-2/INTEGRATED-READINESS.md`.

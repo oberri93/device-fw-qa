@@ -298,11 +298,18 @@ The Git extraction procedure in Section 3.5 verifies that the repository contain
 
 The HTTP API was previously enabled in the working configuration.
 
-However, persistence of the `HTTP_API` setting across a clean emulator shutdown and restart has not yet been verified.
+During the integrated Milestone 2.6 verification on 24 December 2026,
+the HTTP Status 0 endpoint was operational both before and after a
+controlled emulator shutdown and restart using the documented procedure.
 
-Do not assume that successful HTTP API operation before shutdown proves that the setting survives a subsequent restart.
+This confirms that HTTP status access was operational after the tested
+clean restart. It does not establish persistence of every Tasmota
+runtime setting across all restart or recovery scenarios.
 
-HTTP API diagnostics and the historical incident resolution are documented in `TROUBLESHOOT.md` and `docs/phase-2/NETWORK-DIAG.md`.
+The integrated evidence is recorded in
+`docs/phase-2/INTEGRATED-READINESS.md`. HTTP API diagnostics and the
+historical incident resolution are documented in `TROUBLESHOOT.md`
+and `docs/phase-2/NETWORK-DIAG.md`.
 
 ## 10. Scope and limitations
 

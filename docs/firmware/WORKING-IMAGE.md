@@ -196,3 +196,24 @@ The two images have distinct roles and must remain separate.
 
 The Git history is the record of approved image revisions.
 
+
+
+## 9. Integrated Milestone 2.6 integrity check
+
+Following the integrated environment verification on 24 December 2026,
+the working-image SHA256 was checked again.
+
+The user confirmed that the command output ended in `5b5`, matching
+the suffix of the approved working-image hash:
+
+`41ae89532a4813d0a19da3cac7597d0819fdf9aa27d80df905dbb083a1ef35b5`
+
+The complete command output was not retained in the evidence record.
+Accordingly, this is recorded as the user's confirmation of the
+expected hash suffix, not as an independently preserved full hash
+transcription.
+
+The integrated ESP-EMU run used no `--save-state` option.
+
+Detailed verification context is recorded in
+`docs/phase-2/INTEGRATED-READINESS.md`.

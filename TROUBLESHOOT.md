@@ -108,12 +108,19 @@ reviewing and explicitly approving the security implications.
 
 ### 7. Persistence Note
 
-The emulator was launched with `--save-state`, which saves emulated
-flash/NVS state on emulator exit.
+The original correction was made during the earlier configuration
+investigation, and its persistence was not verified at that time.
 
-The setting was observed active after the command and successful HTTP
-verification. Persistence across a subsequent clean emulator shutdown
-and restart has not yet been separately reverified for this incident.
+During the integrated Milestone 2.6 verification on 24 December 2026,
+the HTTP Status 0 endpoint was operational after a controlled emulator
+shutdown and restart using the documented procedure.
+
+This confirms HTTP status endpoint operation after the tested restart.
+It does not establish persistence of every Tasmota runtime setting
+across all restart or recovery scenarios.
+
+The integrated evidence is recorded in
+`docs/phase-2/INTEGRATED-READINESS.md`.
 
 ### 8. Lessons
 
