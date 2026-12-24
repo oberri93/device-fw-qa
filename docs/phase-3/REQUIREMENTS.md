@@ -1,9 +1,9 @@
 # Phase 3 — Requirements Specification
 
-**Project:** Virtual Connected-Device Firmware QA  
-**Phase:** 3 — Requirements, QA Strategy and Test Design  
-**Milestone:** 3.1 — Requirements Review, Clarification and Approval  
-**Status:** Project-owner approved baseline; documentation pending  
+**Project:** Virtual Connected-Device Firmware QA
+**Phase:** 3 — Requirements, QA Strategy and Test Design
+**Milestone:** 3.1 — Requirements Review, Clarification and Approval
+**Status:** Project-owner approved baseline
 **Branch:** `phase-3`
 
 ---

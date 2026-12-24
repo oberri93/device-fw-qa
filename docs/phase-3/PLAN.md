@@ -2,11 +2,11 @@
 
 # Phase 3 — Requirements, QA Strategy and Test Design
 
-**Project:** Virtual Connected-Device Firmware QA  
-**Phase:** 3  
-**Status:** Draft — Awaiting Project-Owner Approval  
-**Previous phase:** Phase 2 — Environment Implementation and Readiness  
-**Previous phase status:** Completed and formally accepted on 24 December 2026  
+**Project:** Virtual Connected-Device Firmware QA
+**Phase:** 3
+**Status:** Approved and frozen by the project owner
+**Previous phase:** Phase 2 — Environment Implementation and Readiness
+**Previous phase status:** Completed and formally accepted on 24 December 2026
 **Target duration:** 2–3 working days maximum
 
 ---
@@ -72,7 +72,7 @@ Excluded:
 
 GPIO observation represents the virtual GPIO pad state, not physical electrical behaviour.
 
-HTTP status retrieval has been demonstrated. HTTP ON/OFF control must not be treated as an already verified project capability.
+HTTP Status 0 diagnostics and HTTP ON/OFF control have been manually verified. Automated end-to-end coverage remains part of the Phase 4 implementation scope.
 
 ## 3. Accomplished Work — Phase 1 and Phase 2
 
@@ -135,7 +135,7 @@ The integrated verification established:
 
 **Important limitations carried forward:**
 
-- HTTP status retrieval does not establish verified HTTP ON/OFF control.
+- HTTP ON/OFF control was manually verified; this does not by itself establish automated end-to-end coverage.
 - GPIO observation does not establish physical relay or voltage behaviour.
 - Restart success does not establish that every setting or runtime state persists.
 - The complete automated pytest end-to-end framework remains reserved for Phase 4.
@@ -400,15 +400,15 @@ These are Phase 4 implementation activities. Phase 3 must define their requireme
 
 | Milestone | Description | Status |
 |---|---|---|
-| 3.1 | Requirements Review, Clarification and Approval | Not started |
+| 3.1 | Requirements Review, Clarification and Approval | Completed and approved |
 | 3.2 | QA Strategy and Test Architecture | Not started |
 | 3.3 | Test Design, Traceability and Phase 3 Acceptance | Not started |
 
 ### 8.3 Current Position
 
-**Phase status:** Draft — Awaiting project-owner approval.
+**Phase status:** Approved and frozen execution baseline.
 
-**Execution status:** Phase 3 has not started.
+**Execution status:** M3.1 is completed and approved. M3.2 and M3.3 remain to be completed.
 
 **Target duration:** 2–3 working days maximum.
 
@@ -422,7 +422,7 @@ It carries forward the accepted results of Phase 1 and Phase 2 without repeating
 
 The Phase 1 investigation report and Phase 2 documentation remain the authoritative sources for completed feasibility and environment-readiness evidence.
 
-This plan becomes the authoritative Phase 3 execution baseline only after explicit project-owner approval.
+This plan was explicitly approved and frozen by the project owner and remains the authoritative Phase 3 execution baseline.
 
 Any proposed change to its scope, milestones or exit criteria requires project-owner approval.
 

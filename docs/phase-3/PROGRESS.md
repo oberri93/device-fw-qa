@@ -38,7 +38,7 @@
 
 ### Stopping point
 
-M3.1 requirements review and approval are complete. Documentation is prepared for commit.
+M3.1 requirements review and approval are complete. The initial requirements and progress documentation was committed and pushed to `origin/phase-3` in commit `ad60909001383fc715b6336343be7de1ca63ae0c`.
 
 M3.2 — QA Strategy and Test Architecture has not started.
 
