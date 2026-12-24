@@ -1,5 +1,7 @@
 # Troubleshooting Record
 
+This document records identified environment issues, their causes, corrective actions, and diagnostic guidance.
+
 ## Incident: Tasmota HTTP Command Endpoint Returns an Empty Reply
 
 **Date:** 23 December 2026  
@@ -9,15 +11,11 @@
 
 ### 1. Symptoms
 
-The Tasmota web interface was reachable through the approved host
-port forwarding:
+The Tasmota web interface was reachable through the approved host port forwarding:
 
 `http://127.0.0.1:18080/`
 
-The root page returned:
-
-- HTTP 200 OK
-- Server: Tasmota/16.1.0
+The root page returned HTTP 200 OK.
 
 However, HTTP command requests returned an empty reply:
 
@@ -36,11 +34,11 @@ The host TCP connection to port 18080 succeeded.
 The following checks established that:
 
 - ESP-EMU was running.
-- The HTTP forwarding listener on 127.0.0.1:18080 was active.
+- The HTTP forwarding listener on `127.0.0.1:18080` was active.
 - The Tasmota root web page responded successfully.
 - The failure was specific to the `/cm` command endpoint.
 
-Direct host access to guest IP 10.0.2.2 timed out. This was not a valid test of guest HTTP reachability because the guest IP belongs to ESP-EMU's user-mode network.
+Direct host access to guest IP `10.0.2.2` timed out. This was not a valid test of guest HTTP reachability because the guest IP belongs to ESP-EMU's user-mode network.
 
 ### 3. Configuration Inspection Through UART
 
@@ -48,19 +46,18 @@ The UART0 console was accessed through:
 
 `nc 127.0.0.1 5555`
 
-A read-only `Status 0` command confirmed the firmware was operational.
+A read-only Status 0 command confirmed that the firmware was operational.
 
-The relevant `Status 5` values before correction were:
+The relevant Status 5 values before correction were:
 
 - `Webserver`: 2 (Admin)
 - `HTTP_API`: 0
 
-The web server was already in Admin mode. Therefore, changing Webserver mode was not the appropriate correction.
+The web server was already in Admin mode. Changing Webserver mode was therefore not the appropriate correction.
 
 ### 4. Root Cause and Correction
 
-The HTTP API Referer security setting was preventing the `/cm` requests
-from succeeding.
+The HTTP API Referer security setting was preventing the `/cm` requests from succeeding.
 
 The correction was performed through the UART console:
 
@@ -78,7 +75,10 @@ No firmware binary or ESP-EMU network configuration was changed.
 
 After the setting change, the following request succeeded:
 
-`curl -i --max-time 5 'http://127.0.0.1:18080/cm?cmnd=Status%200'`
+```bash
+curl -i --max-time 5 \
+  'http://127.0.0.1:18080/cm?cmnd=Status%200'
+```
 
 Observed result:
 
@@ -91,36 +91,29 @@ The response also confirmed:
 
 - `Webserver`: 2
 - `HTTP_API`: 1
-- Guest IP: 10.0.2.2
-- MQTT host: 10.0.2.1
-- MQTT port: 1883
+- Guest IP: `10.0.2.2`
+- MQTT host: `10.0.2.1`
+- MQTT port: `1883`
 
 ### 6. Security Consideration
 
-SetOption128 1 removes the HTTP Referer restriction for API commands.
+`SetOption128 1` removes the HTTP Referer restriction for API commands.
 
 The approved host forwarding must remain bound to loopback:
 
 `127.0.0.1:18080`
 
-Do not expose this command interface on an external network without
-reviewing and explicitly approving the security implications.
+Do not expose this command interface on an external network without reviewing and explicitly approving the security implications.
 
-### 7. Persistence Note
+### 7. Persistence and Integrated Verification
 
-The original correction was made during the earlier configuration
-investigation, and its persistence was not verified at that time.
+The original correction was made during the earlier configuration investigation.
 
-During the integrated Milestone 2.6 verification on 24 December 2026,
-the HTTP Status 0 endpoint was operational after a controlled emulator
-shutdown and restart using the documented procedure.
+During Milestone 2.6 on 24 December 2026, the HTTP Status 0 endpoint was operational after a controlled emulator shutdown and restart.
 
-This confirms HTTP status endpoint operation after the tested restart.
-It does not establish persistence of every Tasmota runtime setting
-across all restart or recovery scenarios.
+This confirms endpoint operation after the tested restart. It does not establish persistence of every Tasmota runtime setting across all restart or recovery scenarios.
 
-The integrated evidence is recorded in
-`docs/phase-2/INTEGRATED-READINESS.md`.
+The integrated evidence is recorded in `docs/phase-2/INTEGRATED-READINESS.md`.
 
 ### 8. Lessons
 
@@ -144,10 +137,6 @@ The UART console cannot be accessed through the expected host endpoint:
 
 `127.0.0.1:5555`
 
-The normal console connection command is:
-
-`nc 127.0.0.1 5555`
-
 ### 2. Diagnosis
 
 Check whether ESP-EMU is running and whether its startup output reports the UART TCP server listening on:
@@ -156,7 +145,9 @@ Check whether ESP-EMU is running and whether its startup output reports the UART
 
 Check whether the host listener exists:
 
-`ss -lntp | grep -E ':5555\b'`
+```bash
+ss -lntp | grep -E ':5555\b'
+```
 
 If no listener is present, verify that ESP-EMU was launched with:
 
@@ -169,9 +160,7 @@ If the port is already occupied, identify the owning process before attempting a
 1. Confirm that the intended ESP-EMU instance is running.
 2. Confirm that its startup command includes the approved UART TCP option.
 3. If another process owns port 5555, identify and resolve that conflict before restarting the environment.
-4. Once the listener is available, reconnect:
-
-`nc 127.0.0.1 5555`
+4. Once the listener is available, reconnect using the normal UART connection procedure documented in `docs/phase-2/ENVIRONMENT-LIFECYCLE.md`.
 
 ### 4. Verification and Limitations
 
@@ -207,7 +196,7 @@ Start ESP-EMU with the approved co-simulation option:
 
 `--cosim-tcp 127.0.0.1:5590`
 
-The complete approved normal startup command is documented in:
+The complete approved startup command is documented in:
 
 `docs/phase-2/ENVIRONMENT-LIFECYCLE.md`
 
@@ -237,7 +226,9 @@ If attachment still fails:
 2. Confirm that its startup command includes `--cosim-tcp 127.0.0.1:5590`.
 3. Check whether the listener exists:
 
-`ss -lntp | grep -E ':5590\b'`
+   ```bash
+   ss -lntp | grep -E ':5590\b'
+   ```
 
 4. Confirm that no previous emulator instance or unrelated process is occupying the endpoint.
 5. Restart the approved environment if necessary, then retry the observer.

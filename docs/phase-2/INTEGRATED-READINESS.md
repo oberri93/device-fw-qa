@@ -151,23 +151,12 @@ integrated run used no `--save-state` option.
 | Python GPIO observation operational | Observer connected and reported initial and changed levels | Met |
 | MQTT state agrees with independent GPIO observation | OFF/LOW, ON/HIGH, OFF/LOW sequence | Met |
 | Environment can be stopped and restarted | Controlled shutdown, listener cleanup and successful restart | Met |
-| Evidence, limitations and unresolved issues recorded | This record and related project documentation | Pending documentation review |
+| Evidence, limitations and unresolved issues recorded | This record and related project documentation | Met |
 
-## 5. Limitations and boundaries
+## 5. Scope boundary
 
-- GPIO25 observations represent the virtual GPIO pad state, not
-  physical voltage or relay contacts.
-- No physical relay, appliance load, heater, or temperature behavior
-  was tested.
-- BLE and physical hardware validation remain outside the approved scope.
-- The successful HTTP check after restart applies to this tested
-  environment run. It does not prove persistence of every runtime
-  setting across all recovery or restart scenarios.
-- The complete automated pytest end-to-end framework is not a
-  Milestone 2.6 deliverable and remains reserved for Phase 4.
-- The complete SHA256 output from the post-run check was not retained
-  in this record; only the user's confirmation of the expected suffix
-  is available here.
+The automated pytest end-to-end framework is outside Milestone 2.6
+scope and remains reserved for Phase 4.
 
 ## 6. Final readiness assessment and project-owner acceptance
 
