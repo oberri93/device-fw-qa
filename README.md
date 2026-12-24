@@ -43,6 +43,8 @@ Physical hardware, custom firmware development and physical electrical or load v
 | Document | Purpose |
 |---|---|
 | `ARCHITECTURE.md` | Approved technical architecture, design decisions and scope boundaries |
+| `PLAN.md` | Project-wide roadmap and governance |
+| `docs/phase-1/PLAN.md` | Retrospective reconstruction of the Phase 1 plan; no separate historical milestone approvals are claimed |
 | `docs/phase-1/INVESTIGATION-REPORT.md` | Historical record of Phase 1 investigation, experiments and findings |
 | `docs/phase-2/PLAN.md` | Approved and frozen Phase 2 execution plan |
 | `docs/phase-2/PROGRESS.md` | Factual record of Phase 2 execution and acceptance status |
