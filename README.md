@@ -10,33 +10,50 @@ The project focuses on firmware behaviour, communication interfaces, fault handl
 
 - **Firmware:** Official, unmodified Tasmota32
 - **Version:** 16.1.0
-- **Platform:** Original dual-core ESP32 (Xtensa LX6)
-- **Firmware image:** `tasmota32.factory.bin`
+- **Platform:** ESP32 Xtensa LX6
+- **Factory baseline:** `tasmota32.factory.bin`
+- **Configured test image:** `firmware/configured/tasmota32-working.bin`
 - **Emulator:** Espressif ESP-EMU 1.6.0
 
-The firmware is used as a configurable smart-switch device, with a GPIO relay output serving as the independently observable control signal.
+Tasmota is configured as a generic ON/OFF smart-switch device. Relay1 is mapped to GPIO25, which provides an independently observable virtual GPIO output.
 
-## QA Scope
+The factory image is retained as the protected baseline. The configured working image is used for environment execution.
 
-- Firmware boot and startup stability
-- ON/OFF commands and state reporting
-- HTTP interface validation
+## Project QA Objectives
+
+The overall project aims to assess:
+
+- Firmware boot and startup behaviour
+- ON/OFF command handling and state reporting
+- HTTP interface behaviour
 - MQTT communication and telemetry
 - Independent GPIO output observation
-- Invalid commands and negative testing
+- Invalid commands and negative scenarios
 - Network and MQTT interruption and recovery
 - Repeated switching and reliability
-- Configuration persistence across emulator restarts
-- Python and pytest automation
+- Configuration behaviour across emulator restarts
+- Python and pytest-based test automation
 
-Physical hardware and custom firmware development are outside the project scope.
+These objectives are addressed through the approved project phases. Their inclusion here does not imply that all testing has already been implemented or executed.
+
+Physical hardware, custom firmware development and physical electrical or load validation are outside the approved scope.
 
 ## Project Documentation
 
 | Document | Purpose |
 |---|---|
-| `ARCHITECTURE.md` | Approved technical architecture, design decisions and detailed limitations |
-| `docs/phase-1/PROGRESS.md` | Permanent historical record of the Phase 1 investigation, experiments, decisions and findings |
+| `ARCHITECTURE.md` | Approved technical architecture, design decisions and scope boundaries |
+| `PLAN.md` | Project-wide roadmap and governance |
+| `docs/phase-1/PLAN.md` | Retrospective reconstruction of the Phase 1 plan; no separate historical milestone approvals are claimed |
+| `docs/phase-1/INVESTIGATION-REPORT.md` | Historical record of Phase 1 investigation, experiments and findings |
+| `docs/phase-2/PLAN.md` | Approved and frozen Phase 2 execution plan |
+| `docs/phase-2/PROGRESS.md` | Factual record of Phase 2 execution and acceptance status |
+| `docs/phase-2/ENVIRONMENT-LIFECYCLE.md` | Environment startup, shutdown and recovery procedures |
+| `docs/phase-2/INTEGRATED-READINESS.md` | Integrated readiness evidence, exit-criteria assessment and limitations |
+| `docs/phase-2/NETWORK-DIAG.md` | Network configuration and HTTP/MQTT diagnostics |
+| `docs/firmware/WORKING-IMAGE.md` | Firmware image provenance, configuration and integrity |
+| `tools/gpio-observer/README.md` | GPIO observer operation and limitations |
+| `TROUBLESHOOT.md` | Documented environment issues and recovery guidance |
 
 ## Git Workflow and Project Governance
 
@@ -79,7 +96,7 @@ The project uses a review-driven workflow.
 
 Annotated Git tags identify formally approved project milestones and releases.
 
-Examples of planned milestone tags:
+Examples of milestone tags:
 
 - `phase-1-architecture-approved`
 - `phase-1-complete`
@@ -102,10 +119,11 @@ The phase sequence and exit criteria must be respected. Work on a subsequent pha
 
 ## Current Status
 
-**Phase 1 architecture: Approved.**
+- **Phase 1:** Architecture approved; deliverables formally accepted on 23 December 2026.
+- **Phase 2:** All six milestones completed and formally accepted on 24 December 2026.
 
-**Phase 1 deliverables: Formally accepted by the project owner on 23 December 2026.**
+Phase 2 integrated verification, acceptance evidence and limitations are recorded in `docs/phase-2/INTEGRATED-READINESS.md`. Execution status is recorded in `docs/phase-2/PROGRESS.md`.
 
-Repository organization and the planned project Q&A session have been completed.
+The approved Phase 2 plan remains frozen. Phase 2 documentation is awaiting final pull-request review and integration into `master`.
 
-Phase 2 has not started and requires explicit project-owner authorization after formal Phase 1 closure.
+**Phase 3 has not started.**
