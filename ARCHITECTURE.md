@@ -364,7 +364,7 @@ The approved virtual device configuration is:
 | MQTT host | `10.0.2.1` |
 | MQTT port | `1883` |
 | Tasmota guest IP observed | `10.0.2.2` |
-| Telemetry period restored after recovery test | 300 seconds |
+| Working-image TelePeriod | 10 seconds |
 
 The Wi-Fi SSID and password used during the feasibility experiment are environment configuration values, not architectural secrets or credentials to hard-code into test source. The secondary Wi-Fi SSID slot was empty in the inspected status output.
 

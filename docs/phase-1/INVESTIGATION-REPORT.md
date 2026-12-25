@@ -339,7 +339,7 @@ The original factory image was retained as a reference. Configuration work was s
 The configured image fingerprint recorded later as the working-image reference was:
 
 ```text
-41ae89532a4813d0a19da3cac7597d0819fdf9aa27d80df905dbb083a1ef35b
+a57a3925df869e5269a8faf4b3a091e365c3028d13bc72eeb3d55b442a1d6e73
 ```
 
 The investigation established the importance of preserving a known factory image and tracking the configured image separately.
