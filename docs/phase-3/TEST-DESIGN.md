@@ -102,9 +102,11 @@ Each test case defines:
 - **Preconditions:** Device available; initial state OFF.
 - **Steps:**
   1. Send the approved HTTP ON command.
-  2. Observe the HTTP response and resulting device state.
-- **Expected results:** HTTP command succeeds and device reports ON.
-- **Pass/fail:** Pass only when the command succeeds and ON is confirmed.
+  2. Verify the HTTP response indicates success.
+  3. Verify MQTT POWER reports ON.
+  4. Verify GPIO25 is HIGH.
+- **Expected results:** HTTP command succeeds; MQTT reports ON; GPIO25 is HIGH.
+- **Pass/fail:** Pass only when all three observations confirm ON.
 - **Evidence:** HTTP request/response, MQTT POWER report and GPIO observer output.
 - **Cleanup:** Return device to OFF.
 
@@ -115,22 +117,25 @@ Each test case defines:
 - **Preconditions:** Device available; initial state ON.
 - **Steps:**
   1. Send the approved HTTP OFF command.
-  2. Observe the HTTP response and resulting device state.
-- **Expected results:** HTTP command succeeds and device reports OFF.
-- **Pass/fail:** Pass only when the command succeeds and OFF is confirmed.
+  2. Verify the HTTP response indicates success.
+  3. Verify MQTT POWER reports OFF.
+  4. Verify GPIO25 is LOW.
+- **Expected results:** HTTP command succeeds; MQTT reports OFF; GPIO25 is LOW.
+- **Pass/fail:** Pass only when all three observations confirm OFF.
 - **Evidence:** HTTP request/response, MQTT POWER report and GPIO observer output.
 - **Cleanup:** Leave device OFF.
 
 ### TC-FR-006 — HTTP Device Diagnostics
 
 - **Requirements:** FR-17
-- **Objective:** Verify that HTTP Status 0 provides device diagnostic information.
+- **Objective:** Verify HTTP Status 0 diagnostic response.
 - **Preconditions:** Device available; HTTP interface reachable.
 - **Steps:**
   1. Request HTTP Status 0.
-  2. Inspect the response.
-- **Expected results:** A successful response contains device diagnostic information.
-- **Pass/fail:** Pass when the response is successful and contains the expected diagnostic information.
+  2. Verify HTTP status code is 200.
+  3. Verify the response is valid JSON and contains the current POWER state.
+- **Expected results:** HTTP 200 response with valid JSON and POWER reported as ON or OFF.
+- **Pass/fail:** Pass only when all response checks succeed.
 - **Evidence:** HTTP request and complete response.
 - **Cleanup:** None.
 
@@ -145,8 +150,8 @@ Each test case defines:
   1. Set power ON and publish ON again.
   2. Set power OFF and publish OFF again.
   3. Observe reported state and GPIO25 after each command.
-- **Expected results:** Repeated commands leave the device in the requested state without incorrect state or GPIO output.
-- **Pass/fail:** Pass when both repeated-command scenarios produce the correct state and output.
+- **Expected results:** After each ON command, MQTT POWER reports ON and GPIO25 is HIGH. After each OFF command, MQTT POWER reports OFF and GPIO25 is LOW.
+- **Pass/fail:** Pass only when MQTT POWER and GPIO25 match the requested state after every command.
 - **Evidence:** MQTT messages, GPIO observer output and timestamps.
 - **Cleanup:** Leave device OFF.
 
@@ -177,8 +182,8 @@ Each test case defines:
   2. Verify reported state and GPIO25.
   3. Establish ON state and repeat with an invalid payload.
   4. Verify reported state and GPIO25.
-- **Expected results:** Both starting states remain unchanged; GPIO25 remains consistent.
-- **Pass/fail:** Pass when neither invalid command changes the established state or output.
+- **Expected results:** From OFF, MQTT POWER remains OFF and GPIO25 remains LOW. From ON, MQTT POWER remains ON and GPIO25 remains HIGH.
+- **Pass/fail:** Pass only when both invalid payloads leave the reported power state and GPIO25 unchanged.
 - **Evidence:** Published payloads, MQTT messages and GPIO observer output.
 - **Cleanup:** Leave device OFF.
 
@@ -191,8 +196,8 @@ Each test case defines:
   1. Subscribe to `tele/tasmota_000010/STATE`.
   2. Capture consecutive STATE messages and timestamps.
   3. Compare observed intervals with the configured 10-second period.
-- **Expected results:** STATE telemetry is published periodically at the configured interval.
-- **Pass/fail:** Pass when the observed interval meets the approved timing tolerance.
+- **Expected results:** Consecutive STATE messages are published at approximately 10-second intervals.
+- **Pass/fail:** Timing assessment remains pending approval of an acceptable tolerance.
 - **Evidence:** MQTT messages and timestamps.
 - **Cleanup:** Stop subscriber.
 
@@ -238,8 +243,8 @@ Each test case defines:
   2. Disconnect the broker.
   3. Restore the broker.
   4. Observe reconnection and subsequent MQTT communication.
-- **Expected results:** Device re-establishes MQTT communication after broker recovery.
-- **Pass/fail:** Pass when MQTT communication resumes successfully.
+- **Expected results:** After broker recovery, the device reconnects and resumes MQTT communication; subsequent power-state reporting is received.
+- **Pass/fail:** Pass only when reconnection and subsequent MQTT reporting are observed.
 - **Evidence:** Broker logs, MQTT messages, device logs and timestamps.
 - **Cleanup:** Restore normal broker operation.
 
@@ -263,18 +268,20 @@ Each test case defines:
 ### TC-FR-015 — ESP-EMU Fresh Startup
 
 - **Requirements:** FR-18
-- **Objective:** Verify Tasmota boots and establishes the approved initial state after ESP-EMU is terminated and restarted.
-- **Preconditions:** Approved firmware and emulator configuration available.
+- **Objective:** Verify the device starts OFF after abrupt ESP-EMU process termination and a fresh start.
+- **Preconditions:** Approved firmware, emulator configuration, MQTT broker and GPIO observer available.
 - **Steps:**
-  1. Terminate the ESP-EMU process.
-  2. Start ESP-EMU using the approved configuration.
-  3. Wait for Tasmota startup.
-  4. Observe device availability, reported power state and GPIO25.
-- **Expected results:** Tasmota boots and establishes the expected initial device state.
-- **Pass/fail:** Pass when startup completes and the observed state matches the approved baseline.
-- **Evidence:** Emulator and Tasmota logs, MQTT messages and GPIO observer output.
-- **Cleanup:** Leave the environment operational.
+  1. Set the device ON and confirm the reported state and GPIO25 HIGH.
+  2. Terminate ESP-EMU using Ctrl+C or `kill`.
+  3. Start ESP-EMU using the approved configuration.
+  4. Wait for Tasmota startup and MQTT availability.
+  5. Verify MQTT POWER reports OFF, HTTP Status 0 reports `POWER: OFF`, and GPIO25 is LOW.
+- **Expected results:** The fresh ESP-EMU process starts the device OFF, with GPIO25 LOW.
+- **Pass/fail:** Pass when startup completes and all three observations confirm OFF.
+- **Evidence:** Emulator and Tasmota logs, MQTT POWER message, HTTP Status 0 response and GPIO observer output.
+- **Cleanup:** Leave the environment operational with the device OFF.
 
+This abrupt process-termination scenario is distinct from TC-FR-012, which verifies power-state retention after a Tasmota software restart.
 ### TC-FR-016 — MQTT Recovery After Tasmota Restart
 
 - **Requirements:** FR-19
@@ -283,10 +290,11 @@ Each test case defines:
 - **Steps:**
   1. Confirm MQTT communication and record the current power state.
   2. Restart Tasmota.
-  3. Observe MQTT reconnection, LWT availability and power-state reporting.
-- **Expected results:** MQTT communication recovers; availability and power state are reported correctly.
-- **Pass/fail:** Pass when all expected recovery behaviour is observed.
-- **Evidence:** Tasmota and broker logs, LWT and POWER messages, timestamps.
+  3. Confirm MQTT communication resumes.
+  4. Verify the device's current availability state is `Online` and MQTT POWER reports the previously recorded power state.
+- **Expected results:** MQTT communication resumes; the current availability state is `Online`; MQTT POWER reports the previously recorded state.
+- **Pass/fail:** Pass only when communication, availability and power-state reporting are confirmed.
+- **Evidence:** Tasmota and broker logs, availability state, POWER messages and timestamps.
 - **Cleanup:** Leave device operational.
 
 ### TC-FR-017 — GPIO Observer Reconnection
@@ -313,12 +321,13 @@ Each test case defines:
 - **Objective:** Verify commands published while the device is unavailable are not replayed after recovery.
 - **Preconditions:** Broker operational; device unavailable; MQTT subscriber ready.
 - **Steps:**
-  1. Confirm the device is unavailable.
-  2. Publish a non-retained MQTT power command.
-  3. Restore the device.
-  4. Observe its power state and MQTT messages.
-- **Expected results:** The unavailable-period command is not replayed after recovery.
-- **Pass/fail:** Pass when recovery does not execute the unavailable-period command.
+  1. Establish and confirm the device OFF state.
+  2. Make the device unavailable while keeping the broker operational.
+  3. Publish a non-retained ON command.
+  4. Restore the device and wait for MQTT availability.
+  5. Verify MQTT POWER and GPIO25.
+- **Expected results:** The unavailable-period ON command is not replayed; MQTT POWER remains OFF and GPIO25 remains LOW.
+- **Pass/fail:** Pass only when the device remains OFF after recovery.
 - **Evidence:** Published command, MQTT messages, broker logs and device state.
 - **Cleanup:** Leave device OFF.
 
@@ -472,6 +481,8 @@ Each test case defines:
 
 ## 13. CI/CD Verification
 
+All cases below are design-only and planned for Phase 4. Jenkins implementation and execution have not yet been completed in this project.
+
 | Test ID | Requirement | Verification |
 |---|---|---|
 | TC-CI-001 | CICD-01 | Verify the complete automated workflow is executable through Jenkins without manual intervention. |
@@ -515,7 +526,6 @@ The following criteria require explicit definition before their tests can receiv
 | Reference | Open decision |
 |---|---|
 | FR-12 | Acceptable tolerance for the 10-second telemetry interval. |
-| FR-18 | Reuse accepted fresh-start verification evidence to define the expected initial state. |
 | NFR-02 | Required repeat count and consistency criteria. |
 | NFR-03 | Maximum acceptable recovery times. |
 | NFR-04 | Defined test-session duration and stability criteria. |

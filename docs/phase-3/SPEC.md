@@ -2,7 +2,7 @@
 # Virtual Connected-Device Firmware QA
 ## Project Specification and Requirements Baseline
 
-**Document:** `SPECIFICATIONS.md`
+**Document:** `SPEC.md`
 **Project:** Virtual Connected-Device Firmware QA
 **Phase:** 3 — QA Strategy and Test Design
 **Baseline:** Approved and frozen
@@ -357,7 +357,7 @@ Physical electrical validation is outside the project scope.
 | FR-15 | MQTT communication shall recover after broker disconnection and reconnection. | Verified |
 | FR-16 | MQTT LWT shall indicate device availability transitions. | Verified |
 | FR-17 | HTTP Status 0 shall provide device diagnostic information. | Verified |
-| FR-18 | Following ESP-EMU process termination and a fresh start, Tasmota shall boot and establish the expected initial device state. | Verified |
+| FR-18 | Following abrupt ESP-EMU process termination and a fresh start, Tasmota shall boot with the power state OFF. | Verified |
 | FR-19 | After a Tasmota restart, MQTT communication shall recover and the device shall report its availability and power state. | Verified |
 | FR-20 | The GPIO observer shall handle disconnection and reconnection without reporting incorrect output transitions. | Verified |
 | FR-21 | MQTT power commands published while the device is unavailable shall not be replayed as retained commands after recovery. | Verified |

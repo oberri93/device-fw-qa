@@ -32,9 +32,9 @@
 | FR-22 | TC-FR-019 | Verified |
 | FR-23 | TC-FR-020 | Verified |
 | FR-24 | TC-FR-021 | Verified |
-NFR test cases are designed for future execution. Their mapping does not indicate that NFR verification has been completed.
 ## 2. Non-Functional Requirements
 | Requirement | Test case | Design status |
+|---|---|---|
 | NFR-01 | TC-NFR-001 | Defined |
 | NFR-02 | TC-NFR-002 | Acceptance criteria pending |
 | NFR-03 | TC-NFR-003 | Recovery limits pending |
@@ -42,7 +42,8 @@ NFR test cases are designed for future execution. Their mapping does not indicat
 | NFR-05 | TC-NFR-005 | Defined |
 | NFR-06 | TC-NFR-006 | Defined |
 | NFR-07 | TC-NFR-007 | Defined |
-CI/CD requirements are design-only at this stage. Jenkins has not been implemented or executed in this project. All corresponding verification is planned for Phase 4.
+
+NFR test cases are designed for future execution. Their mapping does not indicate that NFR verification has been completed.
 ## 3. CI/CD Requirements
 | Requirement | Test case | Planned Phase 4 verification |
 | CICD-01 | TC-CI-001 | Pipeline execution |
@@ -68,6 +69,8 @@ CI/CD requirements are design-only at this stage. Jenkins has not been implement
 | CICD-21 | TC-CI-021 | Reproducibility review |
 | CICD-22 | TC-CI-022 | Version recording |
 | CICD-23 | TC-CI-023 | Maintainability review |
+
+CI/CD requirements are design-only at this stage. Jenkins has not been implemented or executed in this project. All corresponding verification is planned for Phase 4.
 ## 4. Coverage Summary
 - Functional requirements: 24/24 mapped.
 - Non-functional requirements: 7/7 mapped.
