@@ -209,7 +209,7 @@ This behavior was verified for the tested Tasmota configuration. It should not b
 
 ## 6. Telemetry Interval
 
-The configured Tasmota telemetry interval is 300 seconds.
+The configured Tasmota telemetry interval is 10 seconds.
 
 This controls the periodic telemetry publication interval. It is separate from command-triggered status responses.
 

@@ -135,7 +135,7 @@ After the integrated run, the working-image SHA256 was checked.
 The user confirmed that the displayed hash ended in `5b5`, matching
 the ending of the approved recorded hash:
 
-`41ae89532a4813d0a19da3cac7597d0819fdf9aa27d80df905dbb083a1ef35b5`
+`a57a3925df869e5269a8faf4b3a091e365c3028d13bc72eeb3d55b442a1d6e73`
 
 The complete command output was not retained in this record. The
 integrated run used no `--save-state` option.

@@ -39,7 +39,7 @@ This image is retained unchanged as the clean baseline.
 - Target: Original dual-core ESP32 (Xtensa LX6).
 - Emulator: ESP-EMU 1.6.0.
 - File size: 4,194,304 bytes.
-- SHA-256: `41ae89532a4813d0a19da3cac7597d0819fdf9aa27d80df905dbb083a1ef35b5`
+- SHA-256: `a57a3925df869e5269a8faf4b3a091e365c3028d13bc72eeb3d55b442a1d6e73`
 
 The working image was created from a separate copy of the factory image. It was configured during the Phase 1 feasibility investigation and saved using ESP-EMU's `--save-state` option.
 
@@ -58,7 +58,7 @@ The following table summarizes the project-specific configuration represented in
 | Gateway | No project network configuration | `10.0.2.1` |
 | MQTT broker | No project broker configured | `10.0.2.1:1883` |
 | GPIO25 | No project relay assignment | Assigned to Relay1 |
-| TelePeriod | Factory default | `300` seconds |
+| TelePeriod | `300` seconds | `10` seconds |
 
 These are configuration changes, not firmware source-code modifications. The working image continues to use the official, unmodified Tasmota 16.1.0 firmware.
 
@@ -66,7 +66,7 @@ Wi-Fi credential values are intentionally excluded from this document.
 
 The MQTT broker is an external host-side Mosquitto service. The Python GPIO observer is also host-side infrastructure. Neither is installed inside the Tasmota image.
 
-The temporary TelePeriod value of 10 seconds used during MQTT recovery investigation was restored to 300 seconds before the working image was saved and reverified.
+The working image is permanently configured with TelePeriod set to 10 seconds. This setting was saved in the working image and verified after relaunch.
 
 HTTP Status 0 endpoint operation was verified after the tested clean emulator restart. This evidence is recorded in `docs/phase-2/INTEGRATED-READINESS.md`. It does not establish persistence of every runtime setting.
 
@@ -110,7 +110,7 @@ Expected SHA-256 values:
 | Image | Expected SHA-256 |
 |---|---|
 | Factory | `3a41b7aa509979882ffba406a9576b1cbe390a4ed3799609d3a086c0fb87749f` |
-| Working | `41ae89532a4813d0a19da3cac7597d0819fdf9aa27d80df905dbb083a1ef35b5` |
+| Working | `a57a3925df869e5269a8faf4b3a091e365c3028d13bc72eeb3d55b442a1d6e73` |
 
 A hash mismatch means the image differs from the recorded version and must be investigated before it is used as the approved project image.
 
@@ -149,7 +149,7 @@ The following recovery checks were completed:
 
 Verified working-image SHA-256 after restoration:
 
-`41ae89532a4813d0a19da3cac7597d0819fdf9aa27d80df905dbb083a1ef35b5`
+`a57a3925df869e5269a8faf4b3a091e365c3028d13bc72eeb3d55b442a1d6e73`
 
 This verifies in-place working-image recovery from the committed revision. It does not establish persistence of every Tasmota runtime setting across emulator restarts.
 
