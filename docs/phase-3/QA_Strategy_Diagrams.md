@@ -3,7 +3,7 @@
 **Project:** Virtual Connected-Device Firmware QA\
 **Purpose:** Supporting diagrams for the M3.2 QA Strategy and Test
 Architecture.\
-**Status:** Draft for project-owner review
+**Status:** Approved supporting diagrams for M3.2
 
 > These diagrams document the already-approved Phase 1/2 environment and
 > M3.1 requirements. They do not authorize changes to the architecture
@@ -104,7 +104,9 @@ level and may also be relevant within integration or end-to-end
 scenarios.
 
 The levels above are the approved Phase 3 planning baseline. Detailed
-test cases and their requirement traceability are reserved for M3.3.
+test cases, requirement traceability and evidence/reporting specifications
+are documented in `TEST-DESIGN.md`, `TRACEABILITY.md` and
+`EVIDENCE-AND-REPORTING.md`.
 
 ------------------------------------------------------------------------
 
