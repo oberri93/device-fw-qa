@@ -77,9 +77,12 @@
 
 ## Current Phase 3 Status
 
-- M3.1 — Requirements Review, Clarification and Approval: **Complete**.
-- M3.2 — QA Strategy and Test Architecture: **Complete**.
-- M3.3 — Test Design, Traceability and Phase 3 Acceptance: **Not started**.
-- Phase 4 — Automated Test Execution: **Not started**.
+- M3.1 — Complete and approved.
+- M3.2 — Complete and approved.
+- M3.3 — Complete and formally accepted on 25 December 2026.
+- Phase 4 — Authorized to begin; implementation and execution have not started.
 
-No Phase 4 automated test implementation has started. The project remains within the approved Phase 3 roadmap.
+Outstanding prerequisites for affected Phase 4 activities:
+NFR-02, NFR-03, NFR-04, CICD-03, CICD-15, CICD-17 and CICD-19.
+
+The project owner accepted Phase 3 with these criteria unresolved and documented as Phase 4 prerequisites. Their thresholds and acceptance values remain unapproved. Existing project scope and exclusions are unchanged.
