@@ -7,8 +7,8 @@ Architecture.\
 
 > These diagrams document the already-approved Phase 1/2 environment and
 > M3.1 requirements. They do not authorize changes to the architecture
-> or add new project components. Wi-Fi disconnection/recovery remains a
-> candidate scenario subject to emulator feasibility.
+> or add new project components. Wi-Fi disconnection and access-point outage
+> testing are excluded from the approved scope.
 
 ------------------------------------------------------------------------
 
@@ -71,7 +71,7 @@ flowchart TB
     CI["2. COMPONENT / INTERFACE<br/>Verify individual project components and their interfaces<br/><br/>Examples: GPIO observer component; MQTT client ↔ broker boundary; HTTP client ↔ Tasmota boundary"]
     I["3. INTEGRATION<br/>Verify interactions between firmware, MQTT, emulator and observer<br/><br/>Example: MQTT command → Tasmota processing → GPIO25 → observer"]
     E["4. END-TO-END<br/>Verify the complete supported ON/OFF workflow<br/><br/>Example: issue command, check reported state and independently observed GPIO result"]
-    R["5. RESILIENCE<br/>Verify relevant interruption and recovery behaviour<br/><br/>Examples: broker interruption, device unavailability, supported network interruption and recovery"]
+    R["5. RESILIENCE<br/>Verify relevant interruption and recovery behaviour<br/><br/>Examples: broker interruption, device unavailability and GPIO observer disconnection/recovery"]
 
     U --> CI --> I --> E --> R
 
@@ -165,9 +165,8 @@ flowchart TD
 
 1.  The system diagram documents the accepted virtual environment; it
     does not imply physical Wi-Fi or hardware validation.
-2.  Wi-Fi disconnect/access-point outage scenarios remain candidates
-    until ESP-EMU feasibility is established. They should not be
-    represented as already verified capabilities.
+2.  Wi-Fi disconnection and access-point outage testing are excluded
+    from the approved scope. Only virtual Wi-Fi SSID visibility is included.
 3.  Detailed test cases, requirement-to-test traceability, and
     individual test flowcharts are reserved for M3.3.
 4.  Pytest implementation and Jenkins pipeline implementation are
